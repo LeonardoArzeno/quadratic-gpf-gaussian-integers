@@ -1,6 +1,9 @@
 # The Greatest Prime Factor of $\alpha^2 \pm i$ and $\alpha^4 + 1$ in the Gaussian Integers
 
-**Author:** Leonardo Arzeno ([ORCID: 0009-0006-0536-4673](https://orcid.org/0009-0006-0536-4673))
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25568818.svg)](https://doi.org/10.5281/zenodo.25568818)
+
+**Author:** Leonardo Arzeno ([ORCID: 0009-0006-0536-4673](https://orcid.org/0009-0006-0536-4673))  
+**Zenodo Preprint (v1.0.0):** [https://doi.org/10.5281/zenodo.25568818](https://doi.org/10.5281/zenodo.25568818) (Concept DOI: [10.5281/zenodo.25568817](https://doi.org/10.5281/zenodo.25568817))
 
 ## Main Results
 
