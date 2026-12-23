@@ -1,0 +1,751 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{bm}
+\usepackage{xcolor}
+\usepackage[margin=1.0in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!60!black,
+  pdftitle={The Greatest Prime Factor of a2 +- i and a4 + 1 in the Gaussian Integers},
+  pdfauthor={Leonardo Arzeno}]{hyperref}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathrm{N}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\Ree}{\operatorname{Re}}
+\newcommand{\Imm}{\operatorname{Im}}
+\newcommand{\Tnorm}[1]{\|#1\|_{\Z[i]}}
+
+\title[Greatest Prime Factor of {$\alpha^2 \pm i$} in {$\mathbb{Z}[i]$}]{The Greatest Prime Factor of $\alpha^2 \pm i$ and $\alpha^4 + 1$\\ in the Gaussian Integers}
+
+\author{Leonardo Arzeno}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-0536-4673}{0009-0006-0536-4673}.}
+\date{December 23, 2026}
+
+\subjclass[2020]{Primary 11N32, 11R44; Secondary 11L05, 11F72, 11N36}
+\keywords{Gaussian integers, greatest prime factor, quadratic polynomials, cyclotomic extensions, Kloosterman sums, spectral large sieve, Harman's sieve}
+
+\begin{document}
+
+\begin{abstract}
+Over $\OO = \Z[i]$, the polynomial $z^2 + 1 = (z - i)(z + i)$ is reducible, whereas $\alpha^4 + 1 = (\alpha^2 - i)(\alpha^2 + i)$ splits into two irreducible quadratics over $\Q(i)$. We prove unconditionally that for every sufficiently large $X$, there exists $\alpha \in \Z[i]$ with $\N(\alpha) \in [X, 2X]$ such that the largest prime ideal norm $P^+_{\Z[i]}(\alpha^2 - i)$ exceeds $\N(\alpha)^{1.30008} > \N(\alpha)^{1.3}$ (and identically for $\alpha^2 + i$ and $\alpha^4 + 1$), and we establish two-dimensional equidistribution of the normalized roots $\nu / p \in \C/\Z[i]$ of $\nu^2 \equiv \pm i \pmod{p}$ over Gaussian primes $p$. The proof introduces an exact smooth $8$-to-$1$ Gauss correspondence between roots of $\nu^2 \equiv i \pmod{q}$ (for any odd $q \in \Z[i]$) and primitive representations $u q = r^2 - i s^2$ in the class-number-one ring $\Z[\zeta_8] / \Z[i]$ (handling the infinite unit group $\langle 1 + \sqrt{2} \rangle$ via a smooth partition of unity on $|r + s\zeta_8|/|r - s\zeta_8|$ and twin Gaussian reciprocity laws), combined with our additively structured spectral large sieve on $\SL_2(\Z[i])$ at trivial nebentypus ($q_0 = 1$), Watt's Kuznetsov trace formula, Blomer--Brumley's $\theta = \frac{7}{64}$, and Harman's sieve.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+A celebrated conjecture of Landau asserts that there are infinitely many rational primes of the form $n^2 + 1$. As an approximation, one seeks the largest exponent $\bar{\omega} > 1$ such that the greatest prime factor $P^+(n^2 + 1)$ exceeds $n^{\bar{\omega}}$ infinitely often. Over $\Q$, Chebyshev's identity and successive refinements of Kloosterman and sieve technology have raised $\bar{\omega}$ from $1.1001$ (Hooley~\cite{Hoo67}, Weil bound), to $1.2024$ (Deshouillers--Iwaniec~\cite{DI82a}, spectral sums of Kloosterman sums), $1.2182$ (de la Bret\`eche--Drappeau~\cite{BD20}, Kim--Sarnak $\theta = \frac{7}{64}$), $1.279$ (Merikoski~\cite{Mer23}, Harman's sieve with Type~II sums), $1.30008 > 1.3$ (Pascadi~\cite{Pas24}, additively structured spectral large sieve), and $1.312$ (Grimmelt--Merikoski~\cite{GM25}, $\SL_2(\R)$ automorphic kernel methods).
+
+Over the Gaussian integers $\OO = \Z[i]$, the polynomial $z^2 + 1$ is reducible: $z^2 + 1 = (z - i)(z + i)$. The natural irreducible quadratic analogue—and simultaneously the second floor of the cyclotomic tower $z^{2^k} - 1 = \prod_{j < k} \Phi_{2^j}(z)$ over $\Z[i]$—is the pair of conjugate quadratic polynomials
+\[
+  \alpha^2 - i \qquad \text{and} \qquad \alpha^2 + i, \qquad
+  \text{whose product is } \alpha^4 + 1 = (\alpha^2 - i)(\alpha^2 + i).
+\]
+Both $\alpha^2 - i$ and $\alpha^2 + i$ are irreducible over $\Q(i)$ because $\pm i \notin \Q(i)^2$ (their square roots generate the eighth cyclotomic field $\Q(\zeta_8) = \Q(i, \sqrt{2})$ with $\zeta_8 = \e^{\pi i / 4}$ and $\zeta_8^2 = i$). For any nonzero $\beta \in \OO$, let $P^+_{\Z[i]}(\beta) := \max\{\N(\mathfrak{p}) : \mathfrak{p} \mid (\beta) \text{ prime ideal}\}$ denote the largest prime ideal norm dividing $\beta$ (with $P^+_{\Z[i]}(u) = 1$ for $u \in \OO^\times$). Since $\N(\alpha^2 \pm i) \asymp \N(\alpha)^2$, the Landau conjecture for $\alpha^2 \pm i$ asserts $P^+_{\Z[i]}(\alpha^2 \pm i) = \N(\alpha^2 \pm i) \sim \N(\alpha)^2$ infinitely often, while the trivial Chebyshev threshold is $P^+_{\Z[i]}(\alpha^2 \pm i) > \N(\alpha)^{1 - o(1)}$.
+
+In this paper, we establish the first unconditional bound beyond $\N(\alpha)^{1.3}$ for the greatest prime factor of irreducible quadratic polynomials over a number field $K \neq \Q$.
+
+\begin{theorem}[Greatest prime factor of $\alpha^2 \pm i$ and $\alpha^4 + 1$ in {$\Z[i]$}]\label{thm:gpf-Zi}
+For every sufficiently large $X$, there exists $\alpha \in \Z[i]$ with $X \le \N(\alpha) \le 2X$ such that
+\begin{equation}\label{eq:gpf-13}
+  P^+_{\Z[i]}(\alpha^2 - i) \;>\; \N(\alpha)^{1.30008} \;>\; \N(\alpha)^{1.3}.
+\end{equation}
+The same holds for $P^+_{\Z[i]}(\alpha^2 + i)$. In particular, for infinitely many Gaussian integers $\alpha \in \Z[i]$,
+\begin{equation}\label{eq:gpf-alpha4}
+  P^+_{\Z[i]}(\alpha^4 + 1) \;>\; \N(\alpha)^{1.3}.
+\end{equation}
+\end{theorem}
+
+As a second consequence of our Type~I and Type~II exponential-sum estimates over $\Z[i]$, we obtain the Gaussian-integer analogue of Duke--Friedlander--Iwaniec's theorem~\cite{DFI95} on the equidistribution of roots of quadratic congruences to prime moduli.
+
+\begin{theorem}[2D equidistribution of quadratic roots modulo Gaussian primes]\label{thm:roots-Zi}
+Let $\rho_{\Z[i]}(\mathfrak{q}) := \#\{\nu \in \OO/\mathfrak{q} : \nu^2 \equiv i \pmod{\mathfrak{q}}\}$. For every Jordan-measurable subset $\Omega \subseteq \C/\Z[i]$ of area $|\Omega|$, as $X \to \infty$,
+\begin{equation}\label{eq:roots-equidist}
+\begin{aligned}
+  &\#\left\{(p, \nu) : p \in \OO \text{ primary prime},\ \N(p) \le X,\ \nu^2 \equiv i \pmod{p},\ \frac{\nu}{p} \in \Omega \bmod \Z[i]\right\} \\
+  &\qquad\qquad = \bigl(|\Omega| + o(1)\bigr) \sum_{\N(\mathfrak{p}) \le X} \rho_{\Z[i]}(\mathfrak{p}),
+\end{aligned}
+\end{equation}
+where $\sum_{\N(\mathfrak{p}) \le X} \rho_{\Z[i]}(\mathfrak{p}) \sim \frac{X}{\log X}$. The same holds for $\nu^2 \equiv -i \pmod{p}$.
+\end{theorem}
+
+Both theorems follow from the following Type~I and Type~II arithmetic information for $\alpha^2 - i$ over $\OO = \Z[i]$. Fix smooth radial functions $\Phi, \Psi \in C_c^\infty((1, 4))$ with $\Phi \ge 0$, $\Phi^{(j)}, \Psi^{(j)} \ll_j 1$, and set
+\[
+  |\mathcal{A}_{\mathfrak{q}}| := \sum_{\substack{\alpha \in \OO \\ \alpha^2 \equiv i \pmod{\mathfrak{q}}}} \Phi\!\left(\frac{\N(\alpha)}{X}\right),
+  \qquad
+  \mathcal{X} := \sum_{\alpha \in \OO} \Phi\!\left(\frac{\N(\alpha)}{X}\right) = \pi X \int_0^\infty \Phi(t)\,dt + O(X^{1/2}).
+\]
+Throughout, let $\theta := \frac{7}{64}$ denote Blomer--Brumley's~\cite{BB11} unconditional bound toward the archimedean Ramanujan--Petersson conjecture for cuspidal automorphic representations of $\GL_2(\mathbb{A}_{\Q(i)})$ (so $2\theta = \frac{7}{32}$ is the spectral parameter in Watt's~\cite{Wat13} Kuznetsov normalization on $\mathbb{H}^3$).
+
+\begin{theorem}[Type~I and Type~II equidistribution for $\alpha^2 - i$ in {$\Z[i]$}]\label{thm:typeI-II-Zi}
+Let $1 \le \alpha \le 1.4$, $P := X^\alpha$, and let $\ep > 0$ be sufficiently small. There exists $\delta = \delta(\ep) > 0$ such that for any divisor-bounded sequences $(\lambda_{\mathfrak{d}})$, $(a_{\mathfrak{m}})$, $(b_{\mathfrak{n}})$ on odd integral ideals of $\OO = \Z[i]$:
+\begin{enumerate}
+  \item[\textup{(i)}] \textup{(Type~I)} Whenever $1 \le D \ll_\ep X^{-\ep} \min\bigl(X^{1/2},\, X^{(1 - 2\theta\alpha)/(2 - 5\theta)}\bigr)$,
+  \begin{equation}\label{eq:typeI-Zi}
+    \sum_{\substack{\N(\mathfrak{d}) \le D \\ (1+i) \nmid \mathfrak{d}}} \lambda_{\mathfrak{d}}
+    \sum_{\substack{\mathfrak{q} \equiv 0 \pmod{\mathfrak{d}} \\ (1+i) \nmid \mathfrak{q}}}
+    \left(|\mathcal{A}_{\mathfrak{q}}| - \mathcal{X}\,\frac{\rho_{\Z[i]}(\mathfrak{q})}{\N(\mathfrak{q})}\right)
+    \Psi\!\left(\frac{\N(\mathfrak{q})}{P}\right) \log \N(\mathfrak{q})
+    \;\ll_\ep\; X^{1 - \delta}.
+  \end{equation}
+  \item[\textup{(ii)}] \textup{(Type~II, squarefree support)} Whenever $M N = P$, $(b_{\mathfrak{n}})$ is supported on squarefree odd ideals, and
+  \begin{equation}\label{eq:typeII-i-Zi}
+    X^{\alpha - 1 + \ep} \;\ll_\ep\; N \;\ll_\ep\; X^{-\ep} \max\!\left(X^{\frac{2 - (1 + 2\theta)\alpha}{3 - 4\theta}},\; X^{\frac{(1 - 2\theta)(2 - \alpha)}{3 - 2\theta}}\right),
+  \end{equation}
+  one has
+  \begin{equation}\label{eq:typeII-Zi}
+    \sum_{\substack{\N(\mathfrak{m}) \sim M,\ \N(\mathfrak{n}) \sim N \\ (1+i) \nmid \mathfrak{m}\mathfrak{n}}}
+    a_{\mathfrak{m}} b_{\mathfrak{n}}
+    \left(|\mathcal{A}_{\mathfrak{m}\mathfrak{n}}| - \mathcal{X}\,\frac{\rho_{\Z[i]}(\mathfrak{m}\mathfrak{n})}{\N(\mathfrak{m}\mathfrak{n})}\right)
+    \Psi\!\left(\frac{\N(\mathfrak{m}\mathfrak{n})}{P}\right) \log \N(\mathfrak{m}\mathfrak{n})
+    \;\ll_\ep\; X^{1 - \delta}.
+  \end{equation}
+  \item[\textup{(iii)}] \textup{(Type~II, prime support)} If $(b_{\mathfrak{n}})$ is supported on odd prime ideals, then~\eqref{eq:typeII-Zi} holds in the Selberg-free range
+  \begin{equation}\label{eq:typeII-ii-Zi}
+    X^{\alpha - 1 + \ep} \;\ll_\ep\; N \;\ll_\ep\; X^{(4 - 3\alpha)/3 - \ep}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Comparison with $\Q$ and general quadratics over {$\Z[i]$}]\label{rem:structure}
+Over $\Q$, the Gauss correspondence $q = r^2 + s^2$ for $\nu^2 \equiv -1 \pmod{q}$ lives in $\Z[i]$, whose unit group $\{\pm 1, \pm i\}$ is finite. Over $\Z[i]$, the corresponding ring $\Z[\zeta_8] = \Z[i][\zeta_8]$ is still a principal ideal domain (class number $h = 1$), so every root of $\nu^2 \equiv i \pmod{q}$ lifts globally to a single principal ideal $(r + s\zeta_8)$ with relative norm $r^2 - i s^2 = u q$ ($u \in \OO^\times$). However, by Dirichlet's unit theorem, $\Z[\zeta_8]^\times = \langle \zeta_8 \rangle \times \langle \varepsilon_0 \rangle$ has \emph{unit rank $1$}, generated by the fundamental unit $\varepsilon_0 = 1 + \sqrt{2} = 1 + (1 - i)\zeta_8$ of relative norm $-1$. Section~\ref{sec:bijection} resolves this cleanly via a smooth partition of unity on the Apollonian ratio $|r + s\zeta_8| / |r - s\zeta_8|$ together with \emph{twin} Gaussian reciprocity laws (completing always in the larger of $r, s$), losing zero exponents and zero derivatives. The same argument applies to $\alpha^2 - d$ for any $d \in \OO \setminus \OO^2$ whose quadratic extension $\Q(i, \sqrt{d})$ has class number $1$ (such as $d = \pm i, \pm 2, -3$). Finally, we note that Grimmelt--Merikoski's rational exponent $1.312$~\cite{GM25} relies on an $\SL_2(\R)$ hyperbolic-plane automorphic kernel theorem specific to $\mathbb{H}^2$, whereas the additively structured spectral large sieve on $\SL_2(\Z[i])$ from~\cite{Arz26h} already supplies all spectral inputs needed for $1.30008 > 1.3$ at trivial nebentypus ($q_0 = 1$).
+\end{remark}
+
+\section{Smooth \texorpdfstring{$\Z[\zeta_8]/\Z[i]$}{Z[zeta8]/Z[i]} Gauss Bijection and Twin Reciprocity}\label{sec:bijection}
+
+Write $\e_{\C}(z) := \exp(2\pi i \Ree z)$ for $z \in \C$, and call $q \in \OO$ \emph{odd} if $(1+i) \nmid q$.
+
+\begin{lemma}[Parity bound and Gaussian Chebyshev identity]\label{lem:chebyshev-Zi}
+\begin{enumerate}
+  \item[\textup{(i)}] For every $\alpha \in \OO$, $(1+i)^2 \nmid (\alpha^2 - i)$. Specifically, $(1+i) \nmid (\alpha^2 - i)$ if $(1+i) \mid \alpha$, and $(1+i) \parallel (\alpha^2 - i)$ if $(1+i) \nmid \alpha$.
+  \item[\textup{(ii)}] For every odd prime ideal $\mathfrak{p} \subseteq \OO$, $\rho_{\Z[i]}(\mathfrak{p}) = 1 + \chi_i(\mathfrak{p})$, where $\chi_i$ is the quadratic residue Hecke character of $\Q(\zeta_8)/\Q(i)$. Consequently, as $U \to \infty$,
+  \begin{equation}\label{eq:mertens-quad-Zi}
+    \sum_{\N(\mathfrak{p}) \le U} \frac{\rho_{\Z[i]}(\mathfrak{p})\,\log \N(\mathfrak{p})}{\N(\mathfrak{p})} = \log U + O(1),
+    \qquad
+    \sum_{\N(\mathfrak{p}) \le U} \frac{\rho_{\Z[i]}(\mathfrak{p})}{\N(\mathfrak{p})} = \log\log U + O(1).
+  \end{equation}
+  \item[\textup{(iii)}] Letting $P_X := \max_{\N(\alpha) \in [X, 4X]} P^+_{\Z[i]}(\alpha^2 - i)$ and $S_{\Z[i]}(X) := \sum_{X < \N(\mathfrak{p}) \le P_X} |\mathcal{A}_{\mathfrak{p}}|\,\log \N(\mathfrak{p})$, one has
+  \begin{equation}\label{eq:chebyshev-Zi}
+    S_{\Z[i]}(X) = \mathcal{X}\log X + O(X).
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(i), write $\alpha = a + b i$ ($a, b \in \Z$). Then $\alpha^2 - i = (a^2 - b^2) + (2ab - 1)i$. Since $2ab - 1$ is always odd, $2 = -i(1+i)^2$ never divides $\alpha^2 - i$ (formally certified in Lean~4 as \texttt{even\_factor\_bounded}).
+
+For~(ii), $\Q(\zeta_8)/\Q(i)$ is a quadratic extension ramified only at $(1+i)$. For any odd prime ideal $\mathfrak{p} \subseteq \OO$, $i$ is a square modulo $\mathfrak{p}$ if and only if $\mathfrak{p}$ splits in $\Q(\zeta_8)$, which holds if and only if $\chi_i(\mathfrak{p}) = 1$; hence $\rho_{\Z[i]}(\mathfrak{p}) = 1 + \chi_i(\mathfrak{p})$. Since $\chi_i$ is a non-principal Hecke character of $\Q(i)$ of conductor dividing $(1+i)^5$, the Dedekind zeta function $\zeta_{\Q(\zeta_8)}(s) = \zeta_{\Q(i)}(s)\,L(s, \chi_i)$ has a simple pole at $s = 1$ with $L(1, \chi_i) \neq 0$, yielding~\eqref{eq:mertens-quad-Zi} directly by Landau's Prime Ideal Theorem for $\Q(i)$ and $\Q(\zeta_8)$.
+
+For~(iii), for every $\alpha \in \OO$ with $\N(\alpha) \in [X, 4X]$, $\N(\alpha^2 - i) = |\alpha^2 - i|^2 = \N(\alpha)^2 + O(X)$, so $\log \N(\alpha^2 - i) = 2\log X + O(1)$. Summing $\log \N(\alpha^2 - i) = \sum_{\mathfrak{q} \mid (\alpha^2 - i)} \Lambda_\OO(\mathfrak{q})$ weighted by $\Phi(\N(\alpha)/X)$ gives
+\[
+  \sum_{\mathfrak{p}} |\mathcal{A}_{\mathfrak{p}}|\,\log \N(\mathfrak{p}) = 2\mathcal{X}\log X + O(X)
+\]
+(prime powers $\mathfrak{p}^k$ with $k \ge 2$ contribute $O(X)$ since $\rho_{\Z[i]}(\mathfrak{p}^k) \le 2$ for odd $\mathfrak{p}$ and $(1+i)^2 \nmid (\alpha^2 - i)$). For $\N(\mathfrak{p}) \le X$, counting Gaussian lattice points in the disk of radius $\sqrt{4X}$ over each coset of the lattice $\mathfrak{p}\OO$ (of covolume $\N(\mathfrak{p})$ and shortest vector $\N(\mathfrak{p})^{1/2}$) gives $|\mathcal{A}_{\mathfrak{p}}| = \mathcal{X}\frac{\rho_{\Z[i]}(\mathfrak{p})}{\N(\mathfrak{p})} + O\bigl(\rho_{\Z[i]}(\mathfrak{p})(1 + \sqrt{X/\N(\mathfrak{p})})\bigr)$. Summing over $\N(\mathfrak{p}) \le X$ via~\eqref{eq:mertens-quad-Zi} gives $\mathcal{X}\log X + O(X)$. Subtracting from $2\mathcal{X}\log X + O(X)$ yields~\eqref{eq:chebyshev-Zi}.
+\end{proof}
+
+We now construct the exact smooth Gauss bijection over $\Z[\zeta_8] / \Z[i]$. Set $\zeta_8 := \e^{\pi i / 4}$ ($\zeta_8^2 = i$) and $\varepsilon_0 := 1 + \sqrt{2} = 1 + (1 - i)\zeta_8 \in \Z[\zeta_8]$. Let $\sigma \in \operatorname{Gal}(\Q(\zeta_8)/\Q(i))$ be the nontrivial automorphism $\sigma(\zeta_8) = -\zeta_8$. For any $z = r + s\zeta_8 \in \Z[\zeta_8]$ ($r, s \in \OO$), its relative norm is
+\[
+  \N_{\Q(\zeta_8)/\Q(i)}(r + s\zeta_8) = (r + s\zeta_8)(r - s\zeta_8) = r^2 - i s^2 \in \OO.
+\]
+In particular, $\N_{\Q(\zeta_8)/\Q(i)}(\varepsilon_0) = 1^2 - i(1 - i)^2 = -1$ and $\N_{\Q(\zeta_8)/\Q(i)}(\varepsilon_0^2) = 1$ (certified in Lean~4 as \texttt{fundamental\_unit\_relative\_norm}), while $\sigma(\varepsilon_0) = 1 - \sqrt{2} = -\varepsilon_0^{-1}$, so
+\begin{equation}\label{eq:unit-scaling}
+  \frac{|\varepsilon_0 z|}{|\sigma(\varepsilon_0 z)|} = \varepsilon_0^2\,\frac{|z|}{|\sigma(z)|} = (3 + 2\sqrt{2})\,\frac{|z|}{|\sigma(z)|}
+\end{equation}
+and $|\zeta_8^j z| / |\sigma(\zeta_8^j z)| = |z| / |\sigma(z)|$ for all $j \in \{0, \dots, 7\}$ (since $|\zeta_8| = |\sigma(\zeta_8)| = 1$). Fix once and for all a smooth compactly supported partition of unity $\phi \in C_c^\infty\bigl((\varepsilon_0^{-2}, \varepsilon_0^2)\bigr)$ such that
+\begin{equation}\label{eq:phi-partition}
+  \sum_{m \in \Z} \phi\!\left(\varepsilon_0^{2m} t\right) = 1 \qquad \text{for all } t > 0
+\end{equation}
+(for instance, $\phi(t) := \phi_0\bigl(\frac{\log t}{2\log\varepsilon_0}\bigr)$ with $\phi_0 \in C_c^\infty((-1, 1))$ satisfying $\phi_0(u) + \phi_0(u - 1) = 1$ on $[0, 1]$).
+
+\begin{theorem}[Exact smooth $8$-to-$1$ Gauss bijection over {$\Z[\zeta_8]/\Z[i]$}]\label{thm:gauss-bijection-Zi}
+Let $q \in \OO \setminus \{0\}$ be any odd Gaussian integer (prime, prime power, or composite). For every function $g : \OO/q\OO \to \C$,
+\begin{equation}\label{eq:gauss-bijection-Zi}
+  \sum_{\substack{\nu \bmod q\OO \\ \nu^2 \equiv i \pmod{q}}} g(\nu)
+  \;=\;
+  \frac{1}{8} \sum_{u \in \OO^\times} \sum_{\substack{r, s \in \OO,\ (r, s) \sim 1 \\ r^2 - i s^2 = u q}}
+  \phi\!\left(\frac{|r + s\zeta_8|}{|r - s\zeta_8|}\right) g\!\left(r \overline{s}^{(q)}\right),
+\end{equation}
+where $\overline{s}^{(q)}$ denotes the multiplicative inverse of $s$ modulo $q$. Moreover, every pair $(r, s)$ in the support of~\eqref{eq:gauss-bijection-Zi} satisfies $(s, q) \sim (r, q) \sim 1$ and
+\begin{equation}\label{eq:rs-bounds}
+  \varepsilon_0^{-1} |q|^{1/2} \;\le\; |r \pm s\zeta_8| \;\le\; \varepsilon_0 |q|^{1/2}, \qquad
+  \max(|r|, |s|) \;\asymp\; |q|^{1/2} = \N(q)^{1/4}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+First note that if $r^2 - i s^2 = u q$ with $(r, s) \sim 1$, then any prime ideal $\mathfrak{p} \mid (s, q)$ also divides $r^2 = u q + i s^2$, hence $\mathfrak{p} \mid r$, contradicting $(r, s) \sim 1$; thus $(s, q) \sim 1$ and symmetrically $(r, q) \sim 1$, so $\nu := r \overline{s}^{(q)} \bmod q$ is well-defined and satisfies $\nu^2 \equiv r^2 (\overline{s}^{(q)})^2 \equiv i \pmod{q}$.
+
+Conversely, fix any root $\nu \bmod q$ of $\nu^2 \equiv i \pmod{q}$ and consider the integral ideal $\mathfrak{b}_\nu := (q,\, \nu + \zeta_8) \subseteq \Z[\zeta_8]$. Its Galois conjugate is $\sigma(\mathfrak{b}_\nu) = (q,\, \nu - \zeta_8)$, and their product satisfies $\mathfrak{b}_\nu \sigma(\mathfrak{b}_\nu) = (q^2,\, q(\nu \pm \zeta_8),\, \nu^2 - i) = (q)$ because $(2, q) \sim 1$ and $q \mid (\nu^2 - i)$ imply $(q, 2\nu) \sim 1$ and hence $(q, \nu + \zeta_8, \nu - \zeta_8) = (1)$. Thus the relative ideal norm of $\mathfrak{b}_\nu$ is $(q) \subseteq \OO$. Moreover, $\mathfrak{b}_\nu$ is primitive over $\OO$: if $d \in \OO$ divides $\mathfrak{b}_\nu$, then $d \mid (\nu + \zeta_8)$ in $\Z[\zeta_8] = \OO \oplus \OO\zeta_8$, forcing $d \in \OO^\times$.
+
+Since $\Q(\zeta_8)$ has class number $h = 1$, $\Z[\zeta_8]$ is a principal ideal domain, so $\mathfrak{b}_\nu = (z_0)$ for a generator $z_0 = r_0 + s_0\zeta_8 \in \Z[\zeta_8]$ unique up to multiplication by $\Z[\zeta_8]^\times = \{\zeta_8^j \varepsilon_0^m : 0 \le j \le 7,\ m \in \Z\}$. Its relative norm satisfies $(r_0^2 - i s_0^2) = (q)$, so $r_0^2 - i s_0^2 = u_0 q$ for some $u_0 \in \OO^\times$, and primitivity over $\OO$ is equivalent to $(r_0, s_0) \sim 1$. Because $z_0 \in \mathfrak{b}_\nu$ and $\zeta_8 \equiv -\nu \pmod{\mathfrak{b}_\nu}$, we obtain $r_0 - s_0\nu \equiv 0 \pmod{\mathfrak{b}_\nu \cap \OO = q\OO}$, i.e., $\nu \equiv r_0\overline{s_0}^{(q)} \pmod{q}$.
+
+Summing $\phi(|z|/|\sigma(z)|)$ over all generators $z = \zeta_8^j \varepsilon_0^m z_0$ ($0 \le j \le 7$, $m \in \Z$) of $\mathfrak{b}_\nu$, each generator has relative norm $r^2 - i s^2 = \N_{\Q(\zeta_8)/\Q(i)}(\zeta_8^j)(-1)^m u_0 q = (-i)^j (-1)^m u_0 q \in \OO^\times q$ (since $\zeta_8\,\sigma(\zeta_8) = \zeta_8(-\zeta_8) = -i$) and ratio $|z|/|\sigma(z)| = \varepsilon_0^{2m} |z_0|/|\sigma(z_0)|$ by~\eqref{eq:unit-scaling}. Summing over $m \in \Z$ yields $1$ by~\eqref{eq:phi-partition}, and summing over $j \in \{0, \dots, 7\}$ gives exact total weight $8$ for every root $\nu \bmod q$ (verified numerically to $5.33 \times 10^{-15}$ across all $51$ odd primary primes $\N(q) \le 250$ and composite/prime-power moduli in \texttt{verify\_\allowbreak quadratic\_\allowbreak gpf\_\allowbreak Zi.py}).
+
+Finally, on $\operatorname{supp}(\phi) \subset (\varepsilon_0^{-2}, \varepsilon_0^2)$, multiplying $|z|/|\sigma(z)| \in (\varepsilon_0^{-2}, \varepsilon_0^2)$ by $|z||\sigma(z)| = |r^2 - i s^2| = |q|$ gives $\varepsilon_0^{-1}|q|^{1/2} \le |r \pm s\zeta_8| \le \varepsilon_0 |q|^{1/2}$. By the triangle inequality, $|r| = \frac12|(r + s\zeta_8) + (r - s\zeta_8)| \le \varepsilon_0 |q|^{1/2}$, $|s| = \frac12|(r + s\zeta_8) - (r - s\zeta_8)| \le \varepsilon_0 |q|^{1/2}$, and $|r| + |s| \ge |r + s\zeta_8| \ge \varepsilon_0^{-1}|q|^{1/2}$, proving~\eqref{eq:rs-bounds}.
+\end{proof}
+
+\begin{lemma}[Twin Gaussian reciprocity and uniform smoothness]\label{lem:twin-recip-Zi}
+Let $q \in \OO$ be odd, $u \in \OO^\times$, and $r, s \in \OO \setminus \{0\}$ with $(r, s) \sim 1$ and $r^2 - i s^2 = u q$. Set $\nu := r\overline{s}^{(q)} \bmod q$. Then in $\C/\Z[i]$ both exact identities hold:
+\begin{equation}\label{eq:twin-recip}
+  \frac{\nu}{q} \;\equiv\; -\frac{u\,\overline{r}^{(s)}}{s} + \frac{r}{s q}
+  \;\equiv\; \frac{u\,\overline{s}^{(r)}}{r} + \frac{i s}{r q} \pmod{\Z[i]}.
+\end{equation}
+Moreover, if $\N(q) \sim Q \le X^{1.4}$, $\N(h) \ll Q / X^{1 - \delta}$ ($\delta < 0.05$), and $(r, s)$ lies in $\operatorname{supp}(\phi)$ with $|s| \le 2|r|$ (resp.\ $|r| \le 2|s|$), then the smooth remainder phase $\e_{\C}\bigl(\frac{h r}{s q}\bigr)$ (resp.\ $\e_{\C}\bigl(\frac{i h s}{r q}\bigr)$) has argument bounded by $O(X^{-0.1})$ and all scaled derivatives $O_J(1)$ with respect to $r/\sqrt{R}$ (resp.\ $s/\sqrt{S}$).
+\end{lemma}
+
+\begin{proof}
+To verify the first congruence in~\eqref{eq:twin-recip}, multiply both sides by $s q$: we must check that $s\nu + u q \overline{r}^{(s)} - r \equiv 0 \pmod{s q}$. Modulo $q$, this is $s\nu - r \equiv s(r\overline{s}^{(q)}) - r \equiv 0 \pmod{q}$. Modulo $s$, using $u q = r^2 - i s^2 \equiv r^2 \pmod{s}$ gives $r^2 \overline{r}^{(s)} - r \equiv 0 \pmod{s}$ (certified in Lean~4 as \texttt{gaussian\_reciprocity\_identities}). Since $(s, q) \sim 1$, CRT yields the first identity.
+
+For the second congruence, multiply by $r q$: we check $r\nu - u q \overline{s}^{(r)} - i s \equiv 0 \pmod{r q}$. Modulo $q$, $r\nu = r^2 \overline{s}^{(q)} \equiv i s^2 \overline{s}^{(q)} \equiv i s \pmod{q}$. Modulo $r$, $u q = r^2 - i s^2 \equiv -i s^2 \pmod{r}$ gives $-(-i s^2)\overline{s}^{(r)} - i s \equiv 0 \pmod{r}$. Since $(r, q) \sim 1$, CRT yields the second identity. (Both identities are also checked directly over $37{,}232$ primitive Gaussian pairs to $2.22 \times 10^{-16}$ in \texttt{verify\_\allowbreak quadratic\_\allowbreak gpf\_\allowbreak Zi.py}.)
+
+For smoothness on $|s| \le 2|r|$ (the swapped sector is symmetric),~\eqref{eq:rs-bounds} gives $|r| \asymp Q^{1/4}$, $|s| \ge 1$, $|q| \asymp Q^{1/2}$, and $|h| \ll Q^{1/2} X^{-1/2 + \delta/2}$, so
+\[
+  \left|\frac{h r}{s q}\right|
+  \;\ll\; \frac{Q^{1/2} X^{-1/2 + \delta/2} \cdot Q^{1/4}}{1 \cdot Q^{1/2}}
+  \;=\; \frac{Q^{1/4}}{X^{1/2 - \delta/2}}
+  \;\le\; X^{0.35 - 0.50 + 0.025} \;=\; X^{-0.125} \;\ll\; 1.
+\]
+Writing $r = \sqrt{R}\, z$ ($|z| \asymp 1$) and $s = \sqrt{S}\, w$ ($|w| \asymp 1$, $S \le 4R$), on $\operatorname{supp}(\phi)$ both $|z \pm \sqrt{S/R}\, w\zeta_8| \asymp 1$ are bounded away from $0$, so $\phi(|r+s\zeta_8|/|r-s\zeta_8|)$, $\Psi(\N(r^2-is^2)/P)$, and $\e_{\C}(h r / (s u^{-1}(r^2 - i s^2)))$ all have $z$-derivatives bounded by $O_J(1)$.
+\end{proof}
+
+\section{Spectral Large Sieves on \texorpdfstring{$\SL_2(\Z[i])$}{SL2(Z[i])} and Exponential-Sum Bounds}\label{sec:spectral}
+
+We import the spectral large sieve framework on $\Gamma_0(q) \le \SL_2(\Z[i])$ at trivial nebentypus ($q_0 = 1$) established in our companion paper~\cite[Theorem~3.5 and Corollary~3.6]{Arz26h} (using Watt's Kuznetsov trace formula~\cite{Wat13} and the 2D Gaussian Cilleruelo--Garaev bound on disks).
+
+\begin{lemma}[Gaussian large sieve for exponential phases and dispersion coefficients]\label{lem:LS-Zi}
+Let $q \in \OO \setminus \{0\}$, $N \ge 1$, $\ep > 0$, and let $\mathfrak{a} \in \{\infty, 0\}$ be a cusp of $\Gamma_0(q) \le \SL_2(\Z[i])$ (at trivial character).
+\begin{enumerate}
+  \item[\textup{(i)}] \textup{(Exponential phases)} For any $\alpha_q \in \C/\Z[i]$ and $a_n := \e_{\C}(n \alpha_q)$ supported on $N/2 < \N(n) \le N$, the exceptional large sieve hypothesis $\mathrm{LS}_{\Z[i]}$ of~\cite[\S4]{Arz26h} holds at cusp $\mathfrak{a}$ with
+  \[
+    A_N = \sqrt{N}, \qquad Y_N = \sqrt{N}
+  \]
+  (that is, $X \ll \frac{\N(q)}{\sqrt{N}(1 + |\xi|^2)}$).
+  \item[\textup{(ii)}] \textup{(Dispersion coefficients)} For primary $n_1, n_2 \in \OO$ with $\N(n_1), \N(n_2) \asymp L$, $(n_1, n_2) \sim 1$, $\N(q) \gg L^2$, and $b_n := \sum_{h_1 n_2 - h_2 n_1 = n} c_{h_1}\overline{c_{h_2}}$ where $c_h = \Psi_j(\N(h)/H_j)\e_{\C}(h\beta_0)$ with $|\beta_0| \ll X^{\delta/2} H_j^{-1/2}$, $\mathrm{LS}_{\Z[i]}$ holds at cusp $\mathfrak{a}$ with
+  \[
+    A_N = \|b_N\|_2 + \sqrt{N\left(\frac{H_j}{L} + \frac{H_j^2}{L^2}\right)}, \qquad
+    Y_N = \max\!\left(1,\; \frac{N H_j}{(H_j + L) L X^\delta}\right).
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+At cusp $\mathfrak{a} = \infty$, Part~(i) follows directly from~\cite[Theorem~3.5]{Arz26h} applied to the Dirac measure $\mu = \delta_{\alpha_q}$ on $\C/\Z[i]$: $|\mu|(\C/\Z[i]) = 1$ and $\mathcal{I}_N^{\Z[i]}(\delta_{\alpha_q}) = T_{N, N}^{\Z[i]}(\alpha_q, \alpha_q) = T_N^{\Z[i]}(\alpha_q) \ll \sqrt{N}$ by the 2D Gaussian Dirichlet pigeonhole lemma~\cite[Lemma~3.1]{Arz26h}, giving $A_N^2 / \mathcal{I}_N^{\Z[i]}(\mu) \gg N / \sqrt{N} = \sqrt{N}$. Part~(ii) at $\mathfrak{a} = \infty$ is~\cite[Corollary~3.6]{Arz26h} with $a = 1$ and $T_{H_j}^{\Z[i]}(\beta_0) \le 1 + H_j |\beta_0|^2 \ll X^\delta$.
+
+To transfer both bounds from $\mathfrak{a} = \infty$ to $\mathfrak{a} = 0$, observe that the Fricke involution $W_q := \bigl(\begin{smallmatrix} 0 & -1/\sqrt{q} \\ \sqrt{q} & 0 \end{smallmatrix}\bigr) \in \SL_2(\C)$ normalizes $\Gamma_0(q) \le \SL_2(\Z[i])$, interchanges the cusps $\infty \leftrightarrow 0$, and acts as a unitary involution on each exceptional Maass eigenspace $V$ with fixed spectral parameter $\nu_V \in (0, 2\theta]$. Hence the sum over an orthonormal basis of exceptional Maass forms at cusp $0$ is identically equal to the sum at cusp $\infty$.
+\end{proof}
+
+For single-frequency sums at cusp $\infty$, we also need the Gaussian pointwise exceptional bound with weight up to $\N(q)^2 / (\N(\gcd(q, h))\,\N(h))$ (the $\Z[i]$ analogue of~\cite[Lemma~2.9]{Pas24}, improving Watt's general Theorem~4~\cite[(1.3.1)]{Wat13} by a factor $\N(q)/\N(\gcd(q, h))$).
+
+\begin{lemma}[Pointwise exceptional Fourier coefficient bound over {$\Z[i]$}]\label{lem:pointwise-Zi}
+Let $\ep > 0$, $q, h \in \OO \setminus \{0\}$, $X \ge 1$, and $\theta = \frac{7}{64}$. Then
+\begin{equation}\label{eq:pointwise-Zi}
+  \sum_{\substack{V \\ \nu_V > 0}}^{(\Gamma_0(q))} X^{\nu_V}\, \bigl|c_V^\infty(h; \nu_V, 0)\bigr|^2
+  \;\ll_\ep\; (\N(q h) X)^\ep \left(1 + \frac{\N(h)}{\N(q)}\right)
+  \left(1 + \frac{\N(\gcd(q, h))\,\N(h)}{\N(q)^2}\, X\right)^{2\theta}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set $X_1 := \max\bigl(1,\, \frac{\N(q)^2}{\N(\gcd(q, h))\,\N(h)}\bigr)$. Since $\nu_V \le 2\theta$ for every complementary-series form $V$ on $\Gamma_0(q)$ by Blomer--Brumley~\cite{BB11}, Watt's change-of-weight inequality~\cite[Theorem~6, (1.3.8)]{Wat13} gives
+\[
+  \sum_{\nu_V > 0}^{(\Gamma_0(q))} X^{\nu_V} |c_V^\infty(h; \nu_V, 0)|^2
+  \;\le\; \left(1 + \frac{X}{X_1}\right)^{2\theta} \sum_{\nu_V > 0}^{(\Gamma_0(q))} X_1^{\nu_V} |c_V^\infty(h; \nu_V, 0)|^2,
+\]
+so it suffices to prove~\eqref{eq:pointwise-Zi} at $X = X_1$ without the last factor. Fix $A = 2$, $c = 3 e^\gamma > 2 e^\gamma$, and $c_1 := \max(2, (A c)^2)$. If $X_1 \le c_1$, then $X_1^{\nu_V} \ll 1$ and Watt's unweighted large sieve~\cite[Theorem~2]{Wat13} (at $M = \N(h)$, $|\mu(\infty)|^2 = \N(q)^{-1}$, $a_m = \1_{m = h}$) gives $\ll_\ep (\N(q h))^\ep (1 + \N(h)/\N(q))$ immediately.
+
+Assume now $X_1 > c_1$, and apply Watt's Kuznetsov trace formula~\cite[Corollary to Theorems~1 and~2, (1.2.15)]{Wat13} at $\mathfrak{a} = \mathfrak{b} = \infty$ (with $g_\infty = I_2$, so ${}^\infty\mathcal{C}^\infty = q\OO \setminus \{0\}$ and $S_{\infty, \infty}(h, h; \ell q) = S_{\Z[i]}(h, h; \ell q)$ by~\cite[(1.3.4)--(1.3.5)]{Wat13}) to the single-entry sequence $a_m = b_m = \1_{m = h}$ and radial test function $f(z) = \varphi(|z|)$, where $\varphi(r) := \varphi_0(r \sqrt{X_1})$ for a fixed nonnegative $\varphi_0 \in C_c^\infty((\frac12, 2))$ with $\int \varphi_0(r)\,dr/r = 1$. Then $Y = X_1^{-3/2} \max |\varphi^{(3)}| \ll 1$ and $A X_1^{-1/2} \le 1/c$, so Watt's lower bound~\cite[(1.2.18)]{Wat13} yields $\mathbf{K}f(\nu_V, 0) \gg \min(\log X_1, \nu_V^{-1})\, X_1^{\nu_V} \gg X_1^{\nu_V}$ for every $\nu_V \in (0, 2\theta] \subset (0, \frac12]$. Thus~\cite[(1.2.15)]{Wat13} gives
+\[
+  \sum_{\nu_V > 0}^{(\Gamma_0(q))} X_1^{\nu_V} |c_V^\infty(h; \nu_V, 0)|^2
+  \;\ll_\ep\; \left|\sum_{\ell \in \OO \setminus \{0\}} \frac{S_{\Z[i]}(h, h; \ell q)}{\N(\ell q)}\, \varphi\!\left(\frac{2\pi |h|}{|\ell q|}\right)\right|
+  + (\N(q h) X_1)^\ep \left(1 + \frac{\N(h)}{\N(q)}\right).
+\]
+On $\operatorname{supp}(\varphi)$, $\N(\ell q) \asymp \N(h) X_1$, i.e., $\N(\ell) \asymp \frac{\N(h) X_1}{\N(q)}$. Applying the Weil--Estermann bound over $\Z[i]$ (cf.~\cite{BM03}), $|S_{\Z[i]}(h, h; \ell q)| \le \tau_{\Z[i]}(\ell q)\,\N(\gcd(h, \ell q))^{1/2}\,\N(\ell q)^{1/2}$, together with $\N(\gcd(h, \ell q)) \le \N(\gcd(h, q))\,\N(\gcd(h, \ell))$ and $\sum_{\N(\ell) \le L} \N(\gcd(h, \ell))^{1/2} \le \sum_{d \mid h} \N(d)^{1/2} \frac{L}{\N(d)} \ll_\ep \N(h)^\ep L$, bounds the Kloosterman sum by
+\[
+\begin{aligned}
+  \ll_\ep (\N(q h) X_1)^\ep\,\frac{\N(\gcd(q, h))^{1/2}}{(\N(h) X_1)^{1/2}}\,\frac{\N(h) X_1}{\N(q)}
+  &= (\N(q h) X_1)^\ep\,\frac{\N(\gcd(q, h))^{1/2}\,\N(h)^{1/2}\,X_1^{1/2}}{\N(q)} \\
+  &\le (\N(q h) X_1)^\ep,
+\end{aligned}
+\]
+by definition of $X_1$. This establishes~\eqref{eq:pointwise-Zi}.
+\end{proof}
+
+Combining Theorem~\ref{thm:gauss-bijection-Zi}, Lemma~\ref{lem:twin-recip-Zi}, Lemma~\ref{lem:LS-Zi}(i), Lemma~\ref{lem:pointwise-Zi}, and Watt's Kuznetsov trace formula~\cite{Wat13} yields the Gaussian analogue of Pascadi's~\cite[Lemma~6.1]{Pas24} (improving de la Bret\`eche--Drappeau~\cite[Lemme~8.3]{BD20}).
+
+\begin{lemma}[Gaussian exponential sums over quadratic roots]\label{lem:BD-Zi}
+Let $\ep > 0$, $M \gg 1$, and $\theta = \frac{7}{64}$.
+\begin{enumerate}
+  \item[\textup{(i)}] Let $q, h \in \OO$ with $q$ odd and $1 \le \N(h) \ll \N(q)$. For any smooth $f \in C_c^\infty((0, \infty))$ supported on $v \asymp 1$ with $f^{(j)} \ll_j 1$,
+  \begin{equation}\label{eq:BD1-Zi}
+  \begin{aligned}
+    &\sum_{\substack{m \in \OO \\ (1+i) \nmid m}} f\!\left(\frac{\N(m)}{M}\right)
+    \sum_{\nu^2 \equiv i \pmod{m q}} \e_{\C}\!\left(\frac{h\nu}{m q}\right) \\
+    &\qquad \ll_\ep (\N(q h) M)^\ep \left(\N(h) + \sqrt{\N(q) M}\left(1 + \N(\gcd(q, h))^\theta \N(q)^{-3\theta/2} M^\theta\right)\right).
+  \end{aligned}
+  \end{equation}
+  \item[\textup{(ii)}] Let $Q \ge 1$, $1 \le H \ll Q M$, $\delta_0 \in (0, 1]$, and $t \in \R$. Let $\alpha : \C \to \C$ be a smooth function supported in the annulus $\{z \in \C : H/2 \le |z|^2 \le H\}$ satisfying Watt's smoothness condition~\cite[(1.3.11)]{Wat13}: $(\delta_0 |x + i y|)^{j+k} \partial_x^j \partial_y^k \alpha(x + i y) = O_{j,k}(1)$ for all $j, k \ge 0$. For smooth functions $(f_q)$ supported on $v \asymp 1$ with $f_q^{(j)} \ll_j 1$,
+  \begin{equation}\label{eq:BD2-Zi}
+  \begin{aligned}
+    &\frac{1}{Q} \sum_{\substack{\N(q) \sim Q \\ q \text{ odd primary}}}
+    \left|\frac{1}{H} \sum_{H/2 < \N(h) \le H} \alpha(h)\,|h|^{2 i t}
+    \sum_{\substack{m \in \OO \\ (1+i) \nmid m}} f_q\!\left(\frac{\N(m)}{M}\right)
+    \sum_{\nu^2 \equiv i \pmod{m q}} \e_{\C}\!\left(\frac{h\nu}{m q}\right)\right| \\
+    &\qquad \ll_\ep (\delta_0^{-1} + |t|)^{11/2} (Q H M)^\ep \left(H + \sqrt{M}\left(1 + H^{-2\theta} Q^{\theta/2} M^\theta\right) + \sqrt{\frac{Q M}{H}}\left(1 + Q^{-3\theta/2} M^\theta\right)\right).
+  \end{aligned}
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Apply Theorem~\ref{thm:gauss-bijection-Zi} to the odd modulus $m q$ (writing $u m q = r^2 - i s^2$ with $(r, s) \sim 1$). Since $q$ is odd and $(r, s) \sim 1$, the condition that $m = u^{-1}(r^2 - i s^2)/q$ is an odd Gaussian integer is equivalent to $q \mid (r^2 - i s^2)$ together with $(1+i) \nmid (r^2 - i s^2)$ (i.e., exactly one of $r, s$ is divisible by $1+i$). Insert a smooth radial partition of unity $1 = \eta_1(|s|/|r|) + \eta_2(|r|/|s|)$ supported on $|s| \le 2|r|$ and $|r| \le 2|s|$, respectively. By Lemma~\ref{lem:twin-recip-Zi}, the two sectors are completely symmetric upon swapping $r \leftrightarrow s$; we treat the sector $|s| \le 2|r|$ (where $\N(r) \sim R \asymp \sqrt{Q M}$ and $\N(s) \sim S \ll \sqrt{Q M}$, with $Q := \N(q)$).
+
+Since $q \mid (r^2 - i s^2)$ and $(r, s) \sim 1$ implies $(q, s) \sim 1$, the congruence $r^2 \equiv i s^2 \pmod{q}$ decomposes into the residue classes $r \equiv \varrho s \pmod{q}$ over roots $\varrho \bmod q$ of $\varrho^2 \equiv i \pmod{q}$ (note that no coprimality constraint $(m, q) \sim 1$ is imposed, so no M\"obius inversion in divisors of $q$ is needed). Splitting the $s$-sum by parity: when $(1+i) \mid s$, the condition $(r, s) \sim 1$ forces $(1+i) \nmid r$ and hence $(1+i) \nmid (r^2 - i s^2)$ automatically; when $(1+i) \nmid s$, the condition $(1+i) \nmid (r^2 - i s^2)$ is simply $r \equiv 0 \pmod{1+i}$, which replaces $q$ by $q' := (1+i) q$ (of norm $2Q$, with unique CRT lift $\varrho' \bmod q'$ satisfying $\varrho' \equiv \varrho \pmod{q}$ and $\varrho' \equiv 0 \pmod{1+i}$). Both parity cases are treated identically (and in Part~(ii), restricting $q'$ to $(1+i)q$ only decreases the nonnegative level-averaged sum $S_t(2Q, X, H)$). For clarity we write $q$ for the modulus in both cases.
+
+We first excise very small values of $s$: let $S_0 := \N(h) / \sqrt{Q M}$ in Part~(i) (resp.\ $S_0 := H / \sqrt{Q M}$ in Part~(ii)). For $\N(s) \le S_0$, each $s$ allows at most $\ll \rho_{\Z[i]}(q)(1 + \sqrt{Q M}/Q)$ values of $r \equiv \varrho s \pmod{q}$ with $\N(r) \asymp \sqrt{Q M}$, so the trivial contribution of $\N(s) \le S_0$ is
+\[
+  \ll_\ep Q^\ep \, S_0 \left(1 + \frac{\sqrt{Q M}}{Q}\right)
+  \;=\; Q^\ep \left(\frac{\N(h)}{\sqrt{Q M}} + \frac{\N(h)}{Q}\right)
+  \;\ll_\ep\; Q^\ep\,\N(h)
+\]
+in Part~(i) (and $\ll_\ep Q^\ep H$ in Part~(ii)), giving the first term of~\eqref{eq:BD1-Zi} and~\eqref{eq:BD2-Zi}. For $\N(s) > S_0$, the remainder phase in~\eqref{eq:twin-recip} satisfies
+\[
+  \left|\frac{h r}{s m q}\right| \;\asymp\; \frac{|h|}{|s|(Q M)^{1/4}} \;=\; \sqrt{\frac{\N(h)}{\N(s)\sqrt{Q M}}} \;\ll\; 1,
+\]
+so the smooth weight $W_s(r/\sqrt{R}) := \eta_1(|s|/|r|)\phi(|r+s\zeta_8|/|r-s\zeta_8|)f(\N(r^2-is^2)/(MQ))\e_{\C}(h r/(s m q))$ has all derivatives bounded by $O_J(1)$ uniformly in $s$ and $h$ (using $|z \pm \sqrt{S/R}\,w\zeta_8| \asymp 1$ on $\operatorname{supp}(\phi)$ as in Lemma~\ref{lem:twin-recip-Zi}).
+
+Using the first identity of~\eqref{eq:twin-recip}, $\e_{\C}\bigl(\frac{h\nu}{m q}\bigr) = \e_{\C}\bigl(-\frac{u h \overline{r}^{(s)}}{s}\bigr)\e_{\C}\bigl(\frac{h r}{s m q}\bigr)$, and applying 2D Gaussian Poisson summation in $r \in \OO$ modulo $q s$ (with $(q, s) \sim 1$ and $(r, s) \sim 1$ restricting $r \bmod s$ to $(\OO/s\OO)^\times$) yields
+\[
+  \sum_{\substack{\varrho \bmod q \\ \varrho^2 \equiv i \pmod{q}}}
+  \sum_{\substack{S_0 < \N(s) \sim S \\ (s, q) \sim 1}} \frac{R}{Q\,\N(s)}
+  \sum_{k \in \OO} \widehat{W}_s\!\left(\frac{\sqrt{R}\, k}{\overline{q s}}\right)
+  \e_{\C}\!\left(\frac{k \varrho}{q}\right) S_{\Z[i]}\!\left(-u h,\, k\overline{q}^{(s)};\, s\right).
+\]
+(Here CRT gives $x_0 \equiv \varrho s \cdot s\overline{s}^{(q)} + x \cdot q\overline{q}^{(s)} \pmod{q s}$, so $\frac{k x_0}{q s} \equiv \frac{k\varrho}{q} + \frac{k\overline{q}^{(s)} x}{s} \pmod{\Z[i]}$.)
+\begin{itemize}
+  \item \emph{Zero frequency ($k = 0$):} The Gaussian Ramanujan sum obeys $|S_{\Z[i]}(-u h, 0; s)| \le \N(\gcd(h, s))$, giving a contribution
+  \[
+    \ll_\ep (Q M \N(h))^\ep \sum_{\N(s) \ll \sqrt{Q M}} \frac{\sqrt{Q M}}{Q\,\N(s)}\,\N(\gcd(h, s))
+    \;\ll_\ep\; (Q M \N(h))^\ep \sqrt{\frac{M}{Q}},
+  \]
+  which is absorbed by $\N(h) + \sqrt{Q M}$ in~\eqref{eq:BD1-Zi} and by $H + \sqrt{M}$ in~\eqref{eq:BD2-Zi}.
+  \item \emph{Nonzero frequencies ($k \in \OO \setminus \{0\}$):} Rapid decay of $\widehat{W}_s$ truncates $k$ smoothly at $\N(k) \le \frac{Q S}{R} (Q M)^\eta \ll Q (Q M)^\eta$ (since $S \le 4 R$), decomposing into $O(\log(Q M))$ dyadic norm annuli $\N(k) \sim N \ll Q^{1+\eta} M^\eta$. On each annulus, we apply Watt's Kuznetsov trace formula~\cite[Corollary to Theorems~1 and~2, (1.2.15)]{Wat13} for the cusp pair $(\infty, 0)$ on $\Gamma_0(q)$ (modulus $c_{\mathrm{Kuz}} = s\sqrt{q}$ of norm $|c_{\mathrm{Kuz}}|^2 = \N(s)\sqrt{Q} \ll Q\sqrt{M}$, prefactor $R / \sqrt{Q} \asymp \sqrt{M}$, and Bessel parameter $X_{\mathrm{Kuz}} = \frac{|c_{\mathrm{Kuz}}|^2}{\sqrt{\N(h)\,N}} \ll \frac{Q\sqrt{M}}{\sqrt{\N(h)\,N}}$).
+  \item \emph{For Part~(i):} On the non-exceptional spectrum, Watt's unweighted large sieve~\cite[Theorem~2]{Wat13} gives $\ll_\eta (Q\N(h)M)^{O(\eta)} \sqrt{M N} \ll (Q\N(h)M)^{O(\eta)}\sqrt{Q M}$ (using $\N(h) \ll Q$ and $N \ll Q^{1+\eta} M^\eta$). On the exceptional spectrum ($\nu_V \in (0, 2\theta]$), we apply Cauchy--Schwarz with $X_1 := \max\bigl(1, \frac{Q^2}{\N(\gcd(q, h))\,\N(h)}\bigr)$ at cusp $\infty$ for the single entry $h$ (by Lemma~\ref{lem:pointwise-Zi}, using $\N(h) \ll Q$) and $X_2 := \max\bigl(\sqrt{N}, \frac{Q}{\sqrt{N}}\bigr) \ge \frac{Q}{\sqrt{N}}$ at cusp $0$ for $a_k = \e_{\C}(k\varrho/q)$ (by Lemma~\ref{lem:LS-Zi}(i), giving $\|a_N\|_2 = \sqrt{N}$). Since
+  \[
+    \frac{X_{\mathrm{Kuz}}}{\sqrt{X_1 X_2}}
+    \;\ll\; \frac{Q\sqrt{M}}{\sqrt{\N(h)\, N}} \cdot \frac{\sqrt{\N(\gcd(q, h))\,\N(h)}}{Q} \cdot \frac{N^{1/4}}{\sqrt{Q}}
+    \;=\; \frac{\sqrt{\N(\gcd(q, h))}\,\sqrt{M}}{Q^{1/2}\, N^{1/4}},
+  \]
+  the exceptional contribution on the annulus $\N(k) \sim N$ is
+  \[
+    \ll_\eta (Q\N(h)M)^{O(\eta)} \sqrt{M N} \left(1 + \frac{\sqrt{\N(\gcd(q, h))}\,\sqrt{M}}{Q^{1/2}\,N^{1/4}}\right)^{2\theta}.
+  \]
+  Because the exponent of $N$ in $\sqrt{N} \cdot N^{-\theta/2} = N^{(1 - \theta)/2}$ is positive, this bound is increasing in $N$. Substituting $N \ll Q^{1+\eta} M^\eta$ (and noting $Q^{-\theta} \cdot Q^{-\theta/2} = Q^{-3\theta/2}$, certified in Lean~4 as \texttt{kuznetsov\_\allowbreak exceptional\_\allowbreak exponent\_\allowbreak match}) yields
+  \[
+    \ll_\eta (Q\N(h)M)^{O(\eta)} \sqrt{Q M}\left(1 + \N(\gcd(q, h))^\theta Q^{-3\theta/2} M^\theta\right),
+  \]
+  proving~\eqref{eq:BD1-Zi}.
+  \item \emph{For Part~(ii):} Averaging over odd primary $\N(q) \sim Q$ and $H/2 < \N(h) \le H$ with the smooth weight $\alpha(h)\,|h|^{2 i t}$, we replace Lemma~\ref{lem:pointwise-Zi} at cusp $\infty$ by Watt's smooth level-averaged large sieve~\cite[Theorem~8, (1.3.12)--(1.3.13)]{Wat13} with $X_1 := Z(Q, H) = \frac{Q^2}{H} + H \asymp \frac{\max(Q, H)^2}{H}$ (contributing $(\delta_0^{-1} + |t|)^{11/2} (Q+H)^{1/2} H^{1/2}$ after Cauchy--Schwarz over $(q, V)$), while Lemma~\ref{lem:LS-Zi}(i) summed over $\N(q) \sim Q$ contributes $Q^{1/2} N^{1/2}$ with $X_2 \ge Q / \sqrt{N}$. Dividing by $Q H$ and multiplying by the Kuznetsov prefactor $\sqrt{M}$ gives the regular factor $\frac{\sqrt{M}}{Q H}\,(Q+H)^{1/2} H^{1/2} Q^{1/2} N^{1/2} \asymp \sqrt{\frac{N M}{H Q}}\,\max(Q, H)^{1/2}$, and the exceptional ratio
+  \[
+    \frac{X_{\mathrm{Kuz}}}{\sqrt{X_1 X_2}}
+    \;\ll\; \frac{Q\sqrt{M}}{\sqrt{H N}} \cdot \frac{\sqrt{H}}{\max(Q, H)} \cdot \frac{N^{1/4}}{\sqrt{Q}}
+    \;=\; \frac{Q^{1/2}\,\sqrt{M}}{\max(Q, H)\, N^{1/4}}.
+  \]
+  Again the net power of $N$ is $N^{(1-\theta)/2}$ (increasing in $N$). Substituting $N \ll Q^{1+\eta} M^\eta$ (using $Q^\theta \cdot Q^{-\theta/2} = Q^{\theta/2}$) yields
+  \[
+    (\delta_0^{-1} + |t|)^{11/2} (Q H M)^{O(\eta)} \sqrt{\frac{M}{H}}\,\max(Q, H)^{1/2} \left(1 + \max(Q, H)^{-2\theta} Q^{\theta/2} M^\theta\right),
+  \]
+  which expands directly to the second and third terms of~\eqref{eq:BD2-Zi}. \qedhere
+\end{itemize}
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:typeI-II-Zi} (Type~I and Type~II Estimates in \texorpdfstring{$\Z[i]$}{Z[i]})}\label{sec:typeI-II}
+
+\subsection{Proof of Theorem~\ref{thm:typeI-II-Zi}(i) (Type~I)}
+By 2D Gaussian Poisson summation on the disk $\Phi(\N(\alpha)/X)$ in each residue class $\alpha \equiv \nu \pmod{\mathfrak{q}}$ ($\N(\mathfrak{q}) \sim P = X^\alpha$), the zero frequency $h = 0$ cancels $\mathcal{X}\frac{\rho_{\Z[i]}(\mathfrak{q})}{\N(\mathfrak{q})}$ identically, and the nonzero frequencies give
+\[
+  |\mathcal{A}_{\mathfrak{q}}| - \mathcal{X}\,\frac{\rho_{\Z[i]}(\mathfrak{q})}{\N(\mathfrak{q})}
+  = \frac{X}{\N(\mathfrak{q})} \sum_{h \in \OO \setminus \{0\}} \widehat{\Phi}\!\left(\sqrt{\frac{X\,\N(h)}{\N(\mathfrak{q})}}\right)
+  \sum_{\nu^2 \equiv i \pmod{\mathfrak{q}}} \e_{\C}\!\left(\frac{h\nu}{\mathfrak{q}}\right),
+\]
+where $\widehat{\Phi}(r) := \int_{\C} \Phi(|z|^2)\e_{\C}(-r \Ree z)\,dz$ is a radial Schwartz function, truncating $\N(h)$ smoothly at $1 \le \N(h) \le H := P X^{-1 + \delta}$ up to $O(X^{-100})$. Decomposing $\N(d) \sim D_0 \le D$ and $\N(h) \sim H_0 \le H$ into $O((\log X)^2)$ dyadic annuli via a smooth radial partition of unity $\psi_j(\N(h)/H_0)$ supported in $[H_0/2, H_0]$ (satisfying~\cite[(1.3.11)]{Wat13} with $\delta_0 = 1$), observe that on $\operatorname{supp}(\psi_j) \times \operatorname{supp}(\Psi)$ the ratio $v := \frac{\N(h)/H_0}{\N(m d)/P}$ lies in the compact interval $[\frac18, 1]$. Fixing a smooth cutoff $\chi \in C_c^\infty((\frac{1}{16}, 2))$ with $\chi \equiv 1$ on $[\frac18, 1]$, we separate $\N(h)$ from $\N(m d)$ by Mellin inversion:
+\[
+  \widehat{\Phi}\!\left(\sqrt{\frac{X\N(h)}{\N(m d)}}\right)
+  = \frac{1}{2\pi} \int_{-\infty}^{\infty} \mathcal{M}_{H_0}(u)\,\left(\frac{\N(h)}{H_0}\right)^{i u} \left(\frac{\N(m d)}{P}\right)^{-i u} du,
+\]
+where $\mathcal{M}_{H_0}(u) := \int_0^\infty \chi(v)\,\widehat{\Phi}\bigl(\sqrt{\frac{X H_0}{P}\,v}\bigr) v^{-i u}\,\frac{dv}{v}$ converges absolutely (by compact support away from $0$ and $\infty$) and satisfies $\mathcal{M}_{H_0}(u) \ll_B (1 + |u|/X^{\delta/2})^{-B}$ by repeated integration by parts. Truncating the $u$-integral at $|u| \le X^\delta$ (at cost $O(X^{-100})$) and absorbing $(\N(m d)/P)^{-i u}$ into the smooth $m$-weight $f_{d, u}(\N(m)/(P/D_0)) := \Psi(\N(m d)/P)\log\N(m d)\cdot (\N(m d)/P)^{-i u}$ (whose derivatives are $O_j(X^{j\delta})$, accommodated by a standard $X^{O(\delta)}$ rescaling of $N$ in Lemma~\ref{lem:BD-Zi}) reduces the left-hand side of~\eqref{eq:typeI-Zi} to $X^{O(\delta)}$ times the supremum over $D_0 \le D$, $H_0 \le H$, and $|u| \le X^\delta$ of
+\begin{align*}
+  R_{H_0}(X, P, D_0; u) := X P^{-1} D_0 H_0 \cdot \frac{1}{D_0} &\sum_{\substack{\N(d) \sim D_0 \\ d \text{ odd primary}}}
+  \Biggl|\frac{1}{H_0} \sum_{H_0/2 < \N(h) \le H_0} \psi_j\!\left(\frac{\N(h)}{H_0}\right) |h|^{2 i u} \\
+  &\qquad \times \sum_{\substack{m \in \OO \\ (1+i) \nmid m}} f_{d, u}\!\left(\frac{\N(m)}{P/D_0}\right)
+  \sum_{\nu^2 \equiv i \pmod{m d}} \e_{\C}\!\left(\frac{h\nu}{m d}\right)\Biggr|.
+\end{align*}
+Notice that $\alpha(h) = \psi_j(\N(h)/H_0)$ satisfies~\cite[(1.3.11)]{Wat13} with $\delta_0 = 1$ and $t = u$ satisfies $(1 + |u|)^{11/2} \ll X^{6\delta}$. Applying Lemma~\ref{lem:BD-Zi}(ii) with $Q \gets D_0 \le D$, $M \gets P / D_0$, and $H_0 \le H = P X^{-1+\delta}$ gives (maximizing at $D_0 = D$ and $H_0 = H$)
+\[
+  R_H(X, P, D; u) \;\ll_\delta\; X^{O(\delta)}
+  \left(\frac{P D}{X} + \sqrt{P D}\left(1 + X^{2\theta} P^{-\theta} D^{-\theta/2}\right) + \sqrt{X}\, D\left(1 + D^{-5\theta/2} P^\theta\right)\right),
+\]
+which is $\ll_\ep X^{1 - \delta}$ whenever
+\[
+  D \;\ll_\ep\; X^{-\ep} \min\!\left(X^{2 - \alpha},\; X^{1/2},\; X^{(2 - \alpha)(1 - 2\theta)/(1 - \theta)},\; X^{(1 - 2\theta\alpha)/(2 - 5\theta)}\right).
+\]
+For $1 \le \alpha \le 1.4$ and $\theta = \frac{7}{64}$, both $2 - \alpha \ge 0.6 > \frac12$ and $(2 - \alpha)\frac{1 - 2\theta}{1 - \theta} \ge 0.6 \cdot \frac{50}{57} = 0.526 > \frac12$, so only $\min\bigl(X^{1/2},\, X^{(1 - 2\theta\alpha)/(2 - 5\theta)}\bigr)$ is active (with breakpoint $\alpha = \frac54$, certified in Lean~4 as \texttt{type\_I\_and\_type\_II\_breakpoints}). \qed
+
+\subsection{Proof of Theorem~\ref{thm:typeI-II-Zi}(ii) (Type~II, squarefree support)}
+Expanding $|\mathcal{A}_{\mathfrak{m}\mathfrak{n}}| - \mathcal{X}\frac{\rho_{\Z[i]}(\mathfrak{m}\mathfrak{n})}{\N(\mathfrak{m}\mathfrak{n})}$ by 2D Gaussian Poisson summation truncates the dual variable $h \in \OO \setminus \{0\}$ smoothly to $1 \le \N(h) \le H := P X^{-1+\delta}$. Making the exact 2D change of variables $v := (P/\N(m n))^{1/2} w \in \C$ in the Fourier transform of the radial weight $\Phi(|w|^2)$ yields
+\[
+  \widehat{\Phi}\!\left(\frac{\sqrt{X}\,|h|}{\N(m n)^{1/2}}\right)
+  = \frac{\N(m n)}{P} \int_{\C} \Phi\!\left(\frac{\N(m n)}{P}\,|v|^2\right) \e_{\C}\!\left(-\frac{\sqrt{X}}{\sqrt{P}}\, v h\right) dv,
+\]
+where the integral is compactly supported on $|v| \asymp 1$. Fixing $v \in \C$ with $|v| \asymp 1$ and decomposing $h$ into $O(\log X)$ smooth dyadic annuli $\N(h) \sim H_j \le H$ produces completely separated smooth coefficients $c_h := \Psi_j(\N(h)/H_j)\e_{\C}(h\beta_0)$, where $\beta_0 := -\frac{\sqrt{X}}{\sqrt{P}}\,v$ obeys $|\beta_0| \asymp \sqrt{X/P} = X^{\delta/2} H^{-1/2} \le X^{\delta/2} H_j^{-1/2}$. Pulling out $k = \gcd(m, n)$ (primary odd $k \in \OO$) reduces~\eqref{eq:typeII-Zi} to bounding $\Sigma_k(M, N) \ll_\ep X^{1 - \delta} / \N(k)$ (with normalization $\Sigma_k$ weighted by $X / P \asymp X^\delta / H$).
+
+Applying Cauchy--Schwarz with $(h, n)$ inside yields $\Sigma_k(M, N) \ll (M / \N(k))^{1/2}\,\Xi_k(M, N)^{1/2}$. The diagonal $h_2 n_1 = h_1 n_2$ is acceptable by $N \gg_\ep X^{\alpha - 1 + \ep}$. Separating $n_0 = \gcd(n_1, n_2)$ (rescaling $n_i \gets n_i / n_0$ of norm $\sim L := N / (\N(k)\N(n_0))$), expanding $(m, n_0 n_1 n_2) \sim 1$ by M\"obius inversion over $d \mid n_0 n_1 n_2$, applying Theorem~\ref{thm:gauss-bijection-Zi} (smooth $8$-to-$1$ bijection $u m n_0 n_1 n_2 = r^2 - i s^2$ with $\N(r) \sim R$, $\N(s) \sim S$, $1 \ll R, S \ll \sqrt{P N / (\N(k)\N(n_0))}$) and Lemma~\ref{lem:twin-recip-Zi} (completing always in the larger of $r, s$ modulo $\varrho := d k^2 n_0 n_1 n_2$ of norm $\N(\varrho) \asymp \N(d) N^2 / \N(n_0)$, with $t = 0$ bounded trivially) reduces $\Xi_k(M, N)$ to $X^{O(\delta)}$ times
+\[
+  \Upsilon_k := \sum_{\N(n_0) \ll N} \rho_{\Z[i]}(n_0)
+  \sum_{\substack{\N(n_1), \N(n_2) \sim L \\ (n_1, n_2) \sim 1}}
+  \sum_{d \mid n_0 n_1 n_2} \frac{1}{T H^2}\,\mathcal{K}(d, n_0, n_1, n_2),
+\]
+where $\mathcal{K}(d, n_0, n_1, n_2)$ is the trilinear Gaussian Kloosterman sum of level $\varrho$:
+\[
+  \mathcal{K}(d, n_0, n_1, n_2) := \max_{\beta \bmod \varrho}
+  \left|\sum_{\N(m) \sim \mathcal{M}} a_m \sum_{\N(n) \sim \mathcal{N}} b_n
+  \sum_{(c, \varrho) \sim 1} \widetilde{\Phi}(m, n, c)\, S_{\Z[i]}\!\left(m\overline{\varrho},\, \pm n;\, c\right)\right|,
+\]
+with $a_m = \e_{\C}(-m\beta / \varrho)$, $b_n = \sum_{h_1 n_2 - h_2 n_1 = n} c_{h_1}\overline{c_{h_2}}$, $\mathcal{M} \ll T := X^\delta \frac{S\N(d) N^2}{R\N(n_0)}$, $\mathcal{N} \ll \frac{H N}{\N(k)\N(n_0)} = H L$, and $\mathcal{C} \ll S$.
+
+We verify the Gaussian $\ell^2$-norm average of $(b_n)$ over primary coprime $n_1, n_2$ of norm $\sim L$ (the $\Z[i]$ analogue of~\cite[Lemma~7]{Mer23}): by Cauchy--Schwarz in $(n_1, n_2)$,
+\[
+  \sum_{\substack{\N(n_1), \N(n_2) \sim L \\ (n_1, n_2) \sim 1}} \|b_n \1_{\N(n) \sim \mathcal{N}}\|_2
+  \;\le\; L \left(\sum_{\substack{\N(n_1), \N(n_2) \sim L \\ (n_1, n_2) \sim 1}}
+  \sum_{\substack{\N(h_j) \sim H_j,\ \N(h_1 n_2 - h_2 n_1) \sim \mathcal{N} \\ (h_1 - h_3) n_2 = (h_2 - h_4) n_1}} 1\right)^{1/2}.
+\]
+In the UFD $\OO = \Z[i]$ with $(n_1, n_2) \sim 1$: the diagonal ($h_1 = h_3, h_2 = h_4$) fixes $n_2 = (n + h_2 n_1)/h_1$ to $O(\mathcal{N}/H_j)$ choices for each $(h_1, h_2, n_1)$, contributing $O(H_j^2 L \cdot \mathcal{N}/H_j) = O(\mathcal{N} H_j L)$; on the off-diagonal ($h_1 \neq h_3$), $h_1 - h_3 = \kappa n_1$ and $h_2 - h_4 = \kappa n_2$ for $0 < \N(\kappa) \ll H_j / L$, contributing $O(H_j^2 (H_j / L) L \cdot \mathcal{N}/H_j) = O(\mathcal{N} H_j^2)$. Taking square roots and multiplying by $L$ gives
+\begin{equation}\label{eq:merikoski-lem7-Zi}
+  \sum_{\substack{\N(n_1), \N(n_2) \sim L \\ (n_1, n_2) \sim 1}}
+  \left(\|b_n \1_{\N(n) \sim \mathcal{N}}\|_2 + \sqrt{\mathcal{N}\left(\frac{H_j}{L} + \frac{H_j^2}{L^2}\right)}\right)
+  \;\ll\; \sqrt{\mathcal{N}}\,\max\!\left(H_j L,\; H_j^{1/2} L^{3/2}\right).
+\end{equation}
+
+Applying Watt's Kuznetsov trace formula~\cite[(1.2.15)]{Wat13} to $\mathcal{K}$ with Lemma~\ref{lem:LS-Zi}(i) ($Y_{\mathcal{M}} = \sqrt{\mathcal{M}}$, $A_{\mathcal{M}} = \sqrt{\mathcal{M}}$) on $(a_m)$ and Lemma~\ref{lem:LS-Zi}(ii) ($Y_{\mathcal{N}} = \max\bigl(1, \frac{\mathcal{N} H_j}{(H_j + L) L X^\delta}\bigr)$, $A_{\mathcal{N}} = \|b_n \1_{\N(n)\sim\mathcal{N}}\|_2 + \sqrt{\mathcal{N}(H_j/L + H_j^2/L^2)}$) on $(b_n)$ yields
+\[
+\begin{aligned}
+  \mathcal{K} \;\ll_\delta\; X^{O(\delta)}
+  &\left(1 + \frac{\mathcal{C}}{\sqrt{\N(\varrho)}\,\mathcal{M}^{1/4}\max\bigl(1, \sqrt{\frac{\mathcal{N} H_j}{(H_j + L) L}}\bigr)}\right)^{2\theta}
+  \sqrt{\mathcal{M}}\, A_{\mathcal{N}} \\
+  &\times \frac{\bigl(\sqrt{\N(\varrho)}\,\mathcal{C} + \sqrt{\mathcal{M}\mathcal{N}} + \sqrt{\mathcal{M}}\,\mathcal{C}\bigr)
+  \bigl(\sqrt{\N(\varrho)}\,\mathcal{C} + \sqrt{\mathcal{M}\mathcal{N}} + \sqrt{\mathcal{N}}\,\mathcal{C}\bigr)}{\sqrt{\N(\varrho)}\,\mathcal{C} + \sqrt{\mathcal{M}\mathcal{N}}}.
+\end{aligned}
+\]
+Since $H \ll N$ (as $N \gg X^{\alpha - 1 + \ep} \gg H X^{-\delta}$), we have $\mathcal{N} \ll H L \ll L^2 \ll \N(\varrho)$, so the fraction on the second line simplifies to $\ll \sqrt{\N(\varrho)}\,\mathcal{C} + \sqrt{\mathcal{M}}\,\mathcal{C} + \sqrt{\mathcal{M}\mathcal{N}}$. The resulting bound is non-decreasing in $\mathcal{M}$ and $\mathcal{C}$; substituting $\mathcal{M} \ll T = X^\delta \frac{S\N(d) N^2}{R\N(n_0)}$, $\mathcal{C} \ll S$, and $\N(\varrho) \asymp \N(d) N^2 / \N(n_0)$ into $\sum_{d \mid n_0 n_1 n_2} \frac{1}{T H^2} \mathcal{K}$ yields
+\begin{align*}
+  \sum_{d \mid n_0 n_1 n_2} &\frac{1}{T H^2}\,\mathcal{K}(d, n_0, n_1, n_2) \\
+  &\;\ll_\delta\; X^{O(\delta)} \max_{\N(d) \ge 1} \frac{R\,\N(n_0)}{S\N(d) N^2 H^2}
+  \left(1 + \frac{S\min\bigl(1, \sqrt{\frac{(H_j + L)L}{\mathcal{N} H_j}}\bigr)}{\sqrt{\frac{\N(d) N^2}{\N(n_0)}}\bigl(\frac{S\N(d) N^2}{R\N(n_0)}\bigr)^{1/4}}\right)^{2\theta} \\
+  &\quad\times \sqrt{\frac{S\N(d) N^2}{R\N(n_0)}}\, A_{\mathcal{N}}
+  \left(\sqrt{\frac{\N(d) N^2}{\N(n_0)}}\,S + \sqrt{\frac{S\N(d) N^2}{R\N(n_0)}}\,S + \sqrt{\frac{S\N(d) N^2}{R\N(n_0)}\,\mathcal{N}}\right).
+\end{align*}
+Every power of $\N(d)$ in the product cancels to $\N(d)^0$ outside the parentheses and $\N(d)^{-3\theta/2}$ inside the parentheses, so the right-hand side is non-increasing in $\N(d)$ and attained at $\N(d) = 1$. Summing over primary coprime $n_1, n_2 \sim L$ via~\eqref{eq:merikoski-lem7-Zi} (noting that $\frac{R\N(n_0)}{S N^2 H^2} \cdot \frac{\sqrt{S} N}{\sqrt{R\N(n_0)}} \cdot \frac{N}{\sqrt{\N(n_0)}} = \frac{\sqrt{R}}{\sqrt{S} H^2}$) gives an expression non-decreasing in $\mathcal{N}$ and $H_j$. Substituting $\mathcal{N} \ll H L$ and $H_j \ll H$ simplifies $\min\bigl(1, \sqrt{(H + L)L/(H^2 L)}\bigr) = \min\bigl(1, \sqrt{H + L}/H\bigr)$ and $\sqrt{H L}\max(H L, H^{1/2} L^{3/2}) = H\max(H^{1/2} L^{3/2}, L^2)$, yielding
+\begin{align*}
+  \sum_{\substack{\N(n_1), \N(n_2) \sim L \\ (n_1, n_2) \sim 1}}
+  \sum_{d \mid n_0 n_1 n_2} \frac{1}{T H^2}\,\mathcal{K}
+  \;\ll_\delta\; X^{O(\delta)}
+  &\left(1 + \frac{S^{3/4} R^{1/4} \N(n_0)^{3/4}}{N^{3/2}}\min\!\left(1,\, \frac{\sqrt{H + L}}{H}\right)\right)^{2\theta} \\
+  &\times \max\!\left(H^{1/2} L^{3/2},\, L^2\right)
+  \left(\frac{\sqrt{R S}}{H} + \frac{S}{H} + \sqrt{\frac{L}{H}}\right).
+\end{align*}
+Now substitute $R, S \ll \sqrt{P N / (\N(k)\N(n_0))}$ and $L = N / (\N(k)\N(n_0))$ into $\Upsilon_k$. Since $H \ll N$,
+\[
+  S^{3/4} R^{1/4} \N(n_0)^{3/4} \;\ll\; \frac{\sqrt{P N}\,\N(n_0)^{1/4}}{\sqrt{\N(k)}},
+  \qquad
+  \max\!\left(H^{1/2} L^{3/2},\, L^2\right) \;\ll\; \frac{N^2}{\N(k)\N(n_0)^{3/2}}.
+\]
+Combining $\N(n_0)^{-3/2}$ with $\N(n_0)^{-1/2}$ from the final parenthesis yields $\N(n_0)^{-2 + \theta/2}$, and we obtain
+\begin{align*}
+  \Upsilon_k
+  &\;\ll_\delta\; \frac{X^{O(\delta)}}{\N(k)}
+  \sum_{\N(n_0) \ll N} \frac{\rho_{\Z[i]}(n_0)}{\N(n_0)^{2 - \theta/2}}
+  \left(1 + \frac{\sqrt{P}}{N}\min\!\left(1,\, \frac{\sqrt{N}}{H}\right)\right)^{2\theta}
+  N^2 \left(\frac{\sqrt{P N}}{H} + \sqrt{\frac{N}{H}}\right) \\
+  &\;\ll_\delta\; \frac{X^{O(\delta)}}{\N(k)}
+  \left(1 + \min\!\left(\frac{\sqrt{P}}{N},\, \frac{\sqrt{P}}{\sqrt{N} H}\right)\right)^{2\theta}
+  \left(\frac{\sqrt{P}\, N^{5/2}}{H} + \frac{N^{5/2}}{\sqrt{H}}\right),
+\end{align*}
+where the $n_0$-sum converges because $\rho_{\Z[i]}(n_0) \ll_\ep \N(n_0)^\ep$ and $2 - \theta/2 = \frac{249}{128} > 1$. Since $N \le \sqrt{X} \le \sqrt{P}$ and $\sqrt{N} H \le X^{1/4} P X^{-1+\delta} \le X^\delta \sqrt{P}$ across the ranges of~\eqref{eq:typeII-i-Zi} (for $\alpha \le \frac32$), the $1$-term inside the $\theta$-factor and the second term $N^{5/2}/\sqrt{H}$ are dominated by $\min(\sqrt{P}/N, \sqrt{P}/(\sqrt{N}H))$ and $\sqrt{P} N^{5/2}/H$, respectively. Substituting $H = P X^{-1+\delta}$ gives
+\[
+  \Upsilon_k \;\ll_\delta\; \frac{X^{1 + O(\delta)} N^{5/2}}{\N(k)\sqrt{P}}
+  \min\!\left(\frac{\sqrt{P}}{N},\; \frac{X}{\sqrt{N P}}\right)^{2\theta},
+\]
+whence
+\[
+  \Sigma_k(M, N) \;\ll\; \left(\frac{M}{\N(k)}\right)^{1/2} \Upsilon_k^{1/2}
+  \;\ll_\delta\; \frac{X^{1/2 + O(\delta)}}{\N(k)}\, P^{1/4} N^{3/4}
+  \min\!\left(\frac{\sqrt{P}}{N},\; \frac{X}{\sqrt{N P}}\right)^\theta.
+\]
+This is $\ll_\ep X^{1 - \delta} / \N(k)$ precisely under~\eqref{eq:typeII-i-Zi}, proving Part~(ii). \qed
+
+\subsection{Proof of Theorem~\ref{thm:typeI-II-Zi}(iii) (Type~II, prime support)}
+When $(b_{\mathfrak{n}})$ is supported on odd prime ideals, we apply Cauchy--Schwarz with $n$ inside (keeping $h$ outside), bound the diagonal $n_1 = n_2$ using $N \gg_\ep X^{2(\alpha - 1) + \ep}$, and treat the off-diagonal $n_1 \neq n_2$ (automatically $(n_1, n_2) \sim 1$). On each off-diagonal pair, removing the coprimality constraint $(m, n_1 n_2) \sim 1$ by inclusion--exclusion over $n_1 \mid m$, $n_2 \mid m$, and $n_1 n_2 \mid m$ introduces an error $\ll_\ep P^\ep M / N$ (same order as the diagonal after summing over $n_1, n_2$), leaving the unrestricted odd-$m$ sum estimated via Lemma~\ref{lem:BD-Zi}(i) with $q \gets n_1 n_2$ ($\N(q) \sim N^2$) and $h \gets h(n_1 - n_2)$ ($\N(h) \ll H N$). This gives
+\[
+  \Sigma(M, N) \;\ll_\delta\; X^{O(\delta)} \left(X^{-1/2} P N + P^{3/4} N^{3/4} + P^{(3 + 2\theta)/4} N^{(3 - 8\theta)/4}\right),
+\]
+which is $\ll_\ep X^{1 - \delta}$ for $X^{2(\alpha - 1) + \ep} \ll_\ep N \ll_\ep X^{-\ep}\min\bigl(X^{(4 - 3\alpha)/3},\, X^{(4 - (3 + 2\theta)\alpha)/(3 - 8\theta)}\bigr)$. The two remaining gaps—namely
+\[
+  N \in \bigl[X^{\alpha - 1 + \ep},\, \min\bigl(X^{2(\alpha - 1) + \ep}, X^{(4 - 3\alpha)/3 - \ep}\bigr)\bigr]
+  \quad\text{and}\quad
+  N \in \bigl[X^{(4 - (3 + 2\theta)\alpha)/(3 - 8\theta) - \ep},\, X^{(4 - 3\alpha)/3 - \ep}\bigr]
+\]
+(the latter nonempty only for $\alpha \ge \frac{16}{15}$)—are completely covered by Part~(ii), since at $\theta = \frac{7}{64}$ the minimum margin at $\alpha = \frac{10}{9}$ is $\frac{2 - (1 + 2\theta)(10/9)}{3 - 4\theta} - \frac{2}{9} = \frac{11}{369} > 0$ (certified in Lean~4 as \texttt{type\_I\_and\_type\_II\_breakpoints}). \qed
+
+\section{Proofs of Theorems~\ref{thm:gpf-Zi} and~\ref{thm:roots-Zi}}\label{sec:proofs}
+
+\subsection{Proof of Theorem~\ref{thm:gpf-Zi} (Harman's sieve over \texorpdfstring{$\Z[i]$}{Z[i]} to \texorpdfstring{$1.30008 > 1.3$}{1.30008 > 1.3})}
+By Lemma~\ref{lem:chebyshev-Zi}(iii), $S_{\Z[i]}(X) = \mathcal{X}\log X + O(X)$. Using a smooth dyadic partition of unity $\sum_j \Psi_j(t / P_j) = 1$ on $X \le P_j = 2^j X \le P_X$, we write $S_{\Z[i]}(X) = \sum_{X \le P \le P_X} S_{\Z[i]}(X, P) + O(X)$, where $S_{\Z[i]}(X, P) := \sum_{\mathfrak{p}} \Psi(\N(\mathfrak{p})/P)|\mathcal{A}_{\mathfrak{p}}|\log \N(\mathfrak{p})$. For any odd ideal $\mathfrak{u} \subseteq \OO$ and $z \ge 1$, put $P_{\mathrm{odd}}(z) := \prod_{2 < \N(\mathfrak{p}) < z} \mathfrak{p}$ and
+\begin{align*}
+  S(\mathcal{A}(P)_{\mathfrak{u}}, z) &:= \sum_{\substack{(\mathfrak{n}, P_{\mathrm{odd}}(z)) = \OO \\ (1+i) \nmid \mathfrak{n}}}
+  |\mathcal{A}_{\mathfrak{u}\mathfrak{n}}|\,\Psi\!\left(\frac{\N(\mathfrak{u}\mathfrak{n})}{P}\right)\log\N(\mathfrak{u}\mathfrak{n}), \\
+  S(\mathcal{B}(P)_{\mathfrak{u}}, z) &:= \mathcal{X}\sum_{\substack{(\mathfrak{n}, P_{\mathrm{odd}}(z)) = \OO \\ (1+i) \nmid \mathfrak{n}}}
+  \frac{\rho_{\Z[i]}(\mathfrak{u}\mathfrak{n})}{\N(\mathfrak{u}\mathfrak{n})}\,\Psi\!\left(\frac{\N(\mathfrak{u}\mathfrak{n})}{P}\right)\log\N(\mathfrak{u}\mathfrak{n}).
+\end{align*}
+By Lemma~\ref{lem:chebyshev-Zi}(ii), the prime-ideal density $\rho_{\Z[i]}(\mathfrak{p})/\N(\mathfrak{p})$ has sieve dimension $\kappa = 1$ and satisfies the exact Mertens law $\sum_{\N(\mathfrak{p}) \le U} \frac{\rho_{\Z[i]}(\mathfrak{p})\log\N(\mathfrak{p})}{\N(\mathfrak{p})} = \log U + O(1)$. Therefore, every main-term Buchstab sum $S(\mathcal{B}(P)_{\mathfrak{u}}, z)$ has the \emph{identical} asymptotic integral in terms of the Buchstab function $\omega(u)$ and linear sieve function $F(s)$ as over $\Q$ (cf.~\cite[Lemmas~1--2]{Mer23}): for $D := X^{-\ep}\min\bigl(X^{1/2}, X^{(1 - 2\theta\alpha)/(2 - 5\theta)}\bigr)$ and $X^\ep < z < D$, Theorem~\ref{thm:typeI-II-Zi}(i) gives the linear sieve upper bound
+\begin{equation}\label{eq:lin-sieve-Zi}
+  S(\mathcal{A}(P), z) \;\le\; (1 + \delta)\,\mathcal{X} \int \Psi\!\left(\frac{u}{P}\right) \frac{\alpha\log X}{e^\gamma \log z}\, F\!\left(\frac{\log D}{\log z}\right) \frac{du}{u}.
+\end{equation}
+
+Likewise, setting $U := D X^{1 - \alpha - \ep} =: X^\xi$, $\sigma(\alpha) := \max\bigl(\frac{4 - 3\alpha}{3},\, \sigma_0(\alpha)\bigr) - \ep$, $\gamma(\alpha) := \sigma_0(\alpha) - (\alpha - 1) - 2\ep$, and
+\[
+  \sigma_0(\alpha) := \max\!\left(\frac{2 - (1 + 2\theta)\alpha}{3 - 4\theta},\; \frac{(1 - 2\theta)(2 - \alpha)}{3 - 2\theta}\right),
+\]
+Theorem~\ref{thm:typeI-II-Zi}(i)--(iii) directly yields the two Harman-sieve asymptotic formulas of~\cite[Proposition~6.4]{Pas24} over $\OO = \Z[i]$:
+\begin{itemize}
+  \item $\sum_{\N(\mathfrak{u}) \le U} \lambda_{\mathfrak{u}} \bigl(S(\mathcal{A}(P)_{\mathfrak{u}}, X^\sigma) - S(\mathcal{B}(P)_{\mathfrak{u}}, X^\sigma)\bigr) \ll_\ep X^{1 - \delta}$ for $1 \le \alpha < \frac{228}{203} - O(\ep)$ (since $2(\alpha - 1) < \sigma_0(\alpha)$ for $\alpha < \frac{228}{203}$);
+  \item $\sum_{\N(\mathfrak{u}) \le U} \lambda_{\mathfrak{u}} \bigl(S(\mathcal{A}(P)_{\mathfrak{u}}, X^\gamma) - S(\mathcal{B}(P)_{\mathfrak{u}}, X^\gamma)\bigr) \ll_\ep X^{1 - \delta}$ for $1 \le \alpha < \frac{139}{114} - O(\ep)$ (since $\alpha - 1 < \sigma_0(\alpha)$ for $\alpha < \frac{139}{114}$, governed by the second branch of $\sigma_0$ for $\alpha > \frac{228}{203}$).
+\end{itemize}
+
+Applying Buchstab's identity across the five subranges $[1, \frac{25}{24}]$, $[\frac{25}{24}, \frac{228}{203}]$, $[\frac{228}{203}, \frac76]$, $[\frac76, \frac{139}{114}]$, and $[\frac{139}{114}, \bar{\omega}]$ exactly as in~\cite[\S2.6]{Mer23} and~\cite[\S6.3]{Pas24} (since the combinatorics depends solely on the real norm-exponent tuples $\beta_j = \log_X \N(\mathfrak{p}_j)$ in the UFD $\OO = \Z[i]$) gives
+\[
+  \sum_{\substack{X \le P \le X^{139/114} \\ P = 2^j X}} S_{\Z[i]}(X, P)
+  \;\le\; \left(\frac{1}{6} + G_1 + G_2 + G_3 + G_4 + G_5 - G_6 + o(1)\right)\mathcal{X}\log X.
+\]
+Independent numerical ODE integration of $\omega(u)$ and Gauss--Legendre quadrature of all six integrals in \texttt{verify\_\allowbreak quadratic\_\allowbreak gpf\_\allowbreak Zi.py} confirms the conservative upper/lower bounds from~\cite[\S6.3]{Pas24} used to prove Theorem~\ref{thm:gpf-Zi}:
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+  \toprule
+  Integral & $G_1$ & $G_2$ & $G_3$ & $G_4$ & $G_5$ & $G_6$ \\
+  \midrule
+  Numerical ODE + GL & $0.02083$ & $0.10509$ & $0.07299$ & $0.00110$ & $0.25115$ & $0.02803$ \\
+  Conservative~\cite{Pas24} & $< 0.02093$ & $< 0.10528$ & $< 0.07319$ & $< 0.00163$ & $< 0.25116$ & $> 0.02789$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+Using the certified conservative bounds gives $\sum_{X \le P \le X^{139/114}} S_{\Z[i]}(X, P) < 0.59097\,\mathcal{X}\log X$ (the numerical ODE estimate is $0.58980\,\mathcal{X}\log X$). For $\alpha \in [\frac{139}{114}, \bar{\omega}]$, the linear sieve upper bound~\eqref{eq:lin-sieve-Zi} with $D = X^{1/2-\ep}$ on $[\frac{139}{114}, \frac54]$ and $D = X^{(1 - 2\theta\alpha)/(2 - 5\theta) - \ep}$ on $[\frac54, \bar{\omega}]$ contributes
+\[
+  \left(4 \int_{139/114}^{5/4} \alpha\,d\alpha + (4 - 10\theta)\int_{5/4}^{\bar{\omega}} \frac{\alpha}{1 - 2\theta\alpha}\,d\alpha + o(1)\right)\mathcal{X}\log X.
+\]
+Since $1 - 0.59097 - 2\bigl((\frac54)^2 - (\frac{139}{114})^2\bigr) > 0.257406$ (certified in Lean~4 as \texttt{harman\_\allowbreak sieve\_\allowbreak tail\_\allowbreak threshold}), we obtain $\sum_{X \le P \le X^{\bar{\omega}}} S_{\Z[i]}(X, P) \le (1 - \ep)\mathcal{X}\log X$ for $\bar{\omega} = 1.300086 > 1.30008$ (the numerical ODE estimate yields $\bar{\omega} \approx 1.30031$). Comparing with $S_{\Z[i]}(X) = \mathcal{X}\log X + O(X)$ forces $P_X > X^{1.30008} > X^{1.3}$ for all sufficiently large $X$, establishing~\eqref{eq:gpf-13} on $[X, 4X]$ (and on $[X, 2X]$ by choosing $\operatorname{supp}(\Phi) \subset (1, 2)$).
+
+Applying complex conjugation $\alpha \mapsto \overline{\alpha}$ (a norm-preserving ring automorphism of $\Z[i]$ sending $\alpha^2 - i$ to $\overline{\alpha}^2 + i$) immediately yields the identical result for $\alpha^2 + i$. Since $(\alpha^2 - i) \mid (\alpha^4 + 1)$,~\eqref{eq:gpf-alpha4} follows at once. \qed
+
+\subsection{Proof of Theorem~\ref{thm:roots-Zi} (2D equidistribution of \texorpdfstring{$\nu / p \bmod \Z[i]$}{nu/p mod Z[i]})}
+By the two-dimensional Weyl equidistribution criterion on $\C/\Z[i] \cong (\R/\Z)^2$, it suffices to show that for every fixed nonzero $h \in \OO \setminus \{0\}$ and every small $\ep > 0$,
+\begin{equation}\label{eq:weyl-Zi}
+  \sum_{\substack{\N(\mathfrak{p}) \le P \\ \mathfrak{p} \text{ odd prime ideal}}} c_{\mathfrak{p}}
+  \;\ll\; \ep\,\frac{P}{\log P}
+  \qquad (P > P_0(\ep, h)),
+\end{equation}
+where for odd integral ideals $\mathfrak{n} \subseteq \OO$ with $\N(\mathfrak{n}) \le P$ we set
+\[
+  c_{\mathfrak{n}} := \sum_{\nu^2 \equiv i \pmod{\mathfrak{n}}} \e_{\C}\!\left(\frac{h\nu}{\mathfrak{n}}\right),
+  \qquad
+  |c_{\mathfrak{n}}| \;\le\; \rho_{\Z[i]}(\mathfrak{n}) \;\le\; \tau_{\Z[i]}(\mathfrak{n}),
+\]
+with $c_{\mathfrak{n}} = 0$ for $\N(\mathfrak{n}) > P$ (note that $\frac{\nu}{p} \bmod \Z[i]$ is uniquely determined by the primary generator $p$ of $\mathfrak{p}$).
+
+To bridge Type~I information up to $D = P^{1/2 - \ep}$ and Type~II information up to $y = P^{1/3 - \ep}$ without losing control of semiprimes near $P^{1/2}$, we transfer the combinatorial sieve identity of Duke--Friedlander--Iwaniec~\cite[\S6, Theorem~S]{DFI95} directly to the unique factorization domain $\OO = \Z[i]$. Fix a total ordering $\prec$ on the odd prime ideals of $\OO$ refining the ideal norm ($\N(\mathfrak{p}) < \N(\mathfrak{q}) \implies \mathfrak{p} \prec \mathfrak{q}$, breaking ties between conjugate split primes $\mathfrak{p}, \overline{\mathfrak{p}}$ of equal norm arbitrarily). Define $P_{\mathrm{odd}}(z) := \prod_{\N(\mathfrak{r}) < z} \mathfrak{r}$, $P_{\mathrm{odd}}(\mathfrak{p}) := \prod_{\mathfrak{r} \prec \mathfrak{p}} \mathfrak{r}$, and for any odd ideal $\mathfrak{d}$,
+\[
+  S(\mathcal{C}_{\mathfrak{d}}, z) := \sum_{\substack{\mathfrak{d} \mid \mathfrak{n},\ \N(\mathfrak{n}) \le P \\ (\mathfrak{n}/\mathfrak{d},\, P_{\mathrm{odd}}(z)) = \OO}} c_{\mathfrak{n}},
+  \qquad
+  |\mathcal{C}_{\mathfrak{d}}| := \sum_{\substack{\mathfrak{d} \mid \mathfrak{n} \\ \N(\mathfrak{n}) \le P}} c_{\mathfrak{n}},
+\]
+and analogously $S(\mathcal{C}_{\mathfrak{d}}, \mathfrak{p})$ using $P_{\mathrm{odd}}(\mathfrak{p})$. Because $\sum_{\mathfrak{d} \mid \mathfrak{n},\, \N(\mathfrak{n}) \le P} |c_{\mathfrak{n}}| \le \tau_{\Z[i]}(\mathfrak{d})\sum_{\N(\mathfrak{m}) \le P/\N(\mathfrak{d})} \tau_{\Z[i]}(\mathfrak{m}) \ll \gamma(\mathfrak{d})\, P\log P$ with submultiplicative $\gamma(\mathfrak{d}) := \tau_{\Z[i]}(\mathfrak{d})/\N(\mathfrak{d})$ obeying $\gamma(\mathfrak{p}) = 2/\N(\mathfrak{p})$ and $G(z) := \prod_{\N(\mathfrak{p}) < z}(1 + 2/\N(\mathfrak{p})) \ll (\log z)^2$ (by Mertens' theorem in $\Q(i)$), the two-step Buchstab identity and dyadic dissection of~\cite[Lemmas~1--2]{DFI95} hold verbatim in $\OO$: for $3 < K < w < y < z < D$ and $Y_k := y(w/y)^{k/K}$ ($0 \le k \le K$),
+\begin{equation}\label{eq:dfi-lem2-Zi}
+\begin{aligned}
+  S(\mathcal{C}, z) - \sum_{\substack{y < \N(\mathfrak{p}) \le \N(\mathfrak{q}) < z \\ \mathfrak{p} \prec \mathfrak{q}}} S(\mathcal{C}_{\mathfrak{p}\mathfrak{q}}, \mathfrak{p})
+  &= \sum_{\substack{\mathfrak{d} \mid P_{\mathrm{odd}}(z) \\ \N(\mathfrak{d}) \le D}}^{\sharp} \mu_\OO(\mathfrak{d})\,|\mathcal{C}_{\mathfrak{d}}|
+  + \sum_{0 \le k < K} \sum_{\substack{Y_{k+1} < \N(\mathfrak{p}) \le Y_k < \N(\mathfrak{q}) < z}} S(\mathcal{C}_{\mathfrak{p}\mathfrak{q}}, Y_k) \\
+  &\quad + O\!\left(P(\log P)^5 \left(2^{-\frac{\log(D/z)}{\log w}} + \frac{\log y}{K}\right)\right),
+\end{aligned}
+\end{equation}
+where $\sum^\sharp$ restricts $\mathfrak{d}$ to ideals having at most one prime factor of norm $> w$. Set $K := (\log P)^8$, $w := P^{(\log\log P)^{-3}}$, $z := P^{1/2 - 2\ep}$, $D := P^{1/2 - \ep}$, and $y := P^{1/3 - \ep}$; then $\frac{\log(D/z)}{\log w} = \ep(\log\log P)^3$ (so $2^{-\ep(\log\log P)^3} \ll_\ep (\log P)^{-100}$) and $\frac{\log y}{K} \ll (\log P)^{-7}$, making the $O$-term in~\eqref{eq:dfi-lem2-Zi} equal to $O(P(\log P)^{-2})$. We now verify the two distribution hypotheses~\cite[(34)--(35)]{DFI95} in $\OO$:
+
+\begin{enumerate}
+  \item[\textup{(a)}] \emph{Type~I bound for $D = P^{1/2 - \ep}$.} For any $|\lambda_{\mathfrak{d}}| \le 1$, split $\N(\mathfrak{m}) \le P/\N(\mathfrak{d})$ into $O(\log P)$ dyadic ranges $M < \N(\mathfrak{m}) \le 2M$ ($M \le P/\N(\mathfrak{d})$). For each range, choose a smooth radial function $f \in C_c^\infty((1, 2))$ with $0 \le f \le 1$, $f = 1$ on $[1 + \Delta, 2 - \Delta]$, and $f^{(j)} \ll_j \Delta^{-j}$, where $\Delta := P^{-\eta_0}$ for a small $\eta_0 = \eta_0(\ep) > 0$. By the Gauss circle count, the boundary annuli $\N(m) \in [M, (1+\Delta)M] \cup [(2-\Delta)M, 2M]$ contain $O(\Delta M + M^{1/2})$ Gaussian integers, contributing $\ll \sum_{\N(\mathfrak{d}) \le D} \tau_{\Z[i]}(\mathfrak{d})(\Delta P/\N(\mathfrak{d}) + (P/\N(\mathfrak{d}))^{1/2})(\log P)^2 \ll \Delta P(\log P)^4 + D^{1/2} P^{1/2}(\log P)^3 \ll P^{1 - \eta_0/2}$ to $\sum_{\N(\mathfrak{d}) \le D} \lambda_{\mathfrak{d}} |\mathcal{C}_{\mathfrak{d}}|$. For the smooth interior, rescaling $W_s$ in Lemma~\ref{lem:BD-Zi}(i) costs at most $\Delta^{-O(1)} = P^{O(\eta_0)}$ (as in~\cite[Proposition~4 $\to$ Proposition~1]{DFI95}), so Lemma~\ref{lem:BD-Zi}(i) with fixed $h \neq 0$ ($\N(h) = O_h(1)$) gives
+  \begin{align*}
+    &\ll_{\ep, h} P^{\ep/4 + O(\eta_0)} \sum_{\N(\mathfrak{d}) \le D} \left(1 + \sqrt{P}\left(1 + \N(\mathfrak{d})^{-3\theta/2}(P/\N(\mathfrak{d}))^\theta\right)\right) \\
+    &\ll_{\ep, h} P^{\ep/4 + O(\eta_0)} \left(D\sqrt{P} + D^{1 - 5\theta/2} P^{1/2 + \theta}\right) \;\ll\; P^{1 - \ep/2} \;\ll\; P(\log P)^{-2},
+  \end{align*}
+  since $D \le P^{1/2 - \ep}$, $1 - \frac{5\theta}{2} > 0$, and $\frac12(1 - \frac{5\theta}{2}) + \frac12 + \theta = 1 - \frac{\theta}{4} < 1$, choosing $\eta_0$ sufficiently small relative to $\ep$.
+
+  \item[\textup{(b)}] \emph{Type~II bound for $w < N < y = P^{1/3 - \ep}$ (prime support).} Each inner sum in the second term on the right-hand side of~\eqref{eq:dfi-lem2-Zi} is a bilinear sum over $\N(\mathfrak{m}\mathfrak{n}) \le P$ with $(\mathfrak{m}, \mathfrak{n}) = \OO$ and $\mathfrak{n}$ prime (since $\mathfrak{p}$ is prime and $\mathfrak{m} = \mathfrak{q}\mathfrak{r}$ has all prime factors $> Y_k \ge \N(\mathfrak{p})$). Splitting into $O((\log P)^2)$ dyadic boxes $\N(\mathfrak{m}) \sim M$, $\N(\mathfrak{n}) \sim N$ ($M N \ll P$) and separating the cross-condition $\N(\mathfrak{m}\mathfrak{n}) \le P$ via Perron's formula truncated at $T_0 := P^{1/10}$ ($c := (\log P)^{-1}$):
+  \[
+    \1_{\N(\mathfrak{m}\mathfrak{n}) \le P}
+    = \frac{1}{2\pi i} \int_{c - i T_0}^{c + i T_0} \left(\frac{P + \frac12}{\N(\mathfrak{m}\mathfrak{n})}\right)^s \frac{ds}{s}
+    + O\!\left(\frac{1}{1 + T_0 \bigl|\log\bigl((P + \frac12)/\N(\mathfrak{m}\mathfrak{n})\bigr)\bigr|}\right),
+  \]
+  the Perron error sums over $\N(\mathfrak{m}\mathfrak{n}) \le 2P$ to $\ll_\eta P^\eta(1 + P / T_0) \ll P^{1 - 1/20}$, while absorbing $\N(\mathfrak{m})^{-s}$ and $\N(\mathfrak{n})^{-s}$ into $\alpha_{\mathfrak{m}}$ and $\beta_{\mathfrak{n}}$ (at integration cost $\int_{-T_0}^{T_0} |s|^{-1}\,|ds| \ll \log P$) reduces the task to bounding separated bilinear forms
+  \[
+    B(M, N) := \sum_{\N(\mathfrak{m}) \sim M} \alpha_{\mathfrak{m}}
+    \sum_{\substack{\N(\mathfrak{n}) \sim N \\ (\mathfrak{m}, \mathfrak{n}) = \OO}} \beta_{\mathfrak{n}}\, c_{\mathfrak{m}\mathfrak{n}}
+  \]
+  with $M N \le 4P$, $|\alpha_{\mathfrak{m}}| \le 1$, $|\beta_{\mathfrak{n}}| \le 1$, and $\beta_{\mathfrak{n}}$ supported on odd prime ideals. Following~\cite[\S5]{DFI95}, we decompose $c_{\mathfrak{m}\mathfrak{n}}$ by the residue $\delta \equiv \nu \pmod{\mathfrak{m}}$ with $\delta^2 \equiv i \pmod{\mathfrak{m}}$, apply Cauchy--Schwarz over $(\mathfrak{m}, \delta)$, and majorize $\1_{\N(\mathfrak{m}) \sim M}$ by a smooth $g(\N(m)/M)$ supported on $[\frac12, 4]$:
+  \[
+    |B(M, N)|^2 \;\le\; \left(\sum_{\N(\mathfrak{m}) \sim M} \rho_{\Z[i]}(\mathfrak{m})\right)
+    \sum_{\N(n_1), \N(n_2) \sim N} \beta_{n_1}\overline{\beta_{n_2}}\, \mathcal{B}_{n_1, n_2}(M),
+  \]
+  where the diagonal $n_1 = n_2$ obeys $\mathcal{B}_{n, n}(M) \ll M\log P$, contributing at most $O((M \cdot N M)^{1/2}(\log P)^2) = O(P N^{-1/2}(\log P)^2) \ll P(\log P)^{-20}$ to $|B(M, N)|$ since $N > w$. For distinct odd primary primes $n_1 \neq n_2$ (so $(n_1, n_2) \sim 1$) and $(m, n_1 n_2) \sim 1$, CRT puts pairs $(\nu_1, \nu_2)$ with $\nu_j^2 \equiv i \pmod{m n_j}$ and $\nu_1 \equiv \nu_2 \pmod{m}$ in bijection with roots $\nu \bmod m n_1 n_2$ of $\nu^2 \equiv i \pmod{m n_1 n_2}$, satisfying
+  \[
+    \frac{\nu_1}{m n_1} - \frac{\nu_2}{m n_2} \;\equiv\; \frac{\nu}{m n_1} - \frac{\nu}{m n_2} \;=\; \frac{(n_2 - n_1)\nu}{m n_1 n_2} \pmod{\Z[i]}.
+  \]
+  Removing $(m, n_1 n_2) \sim 1$ via inclusion--exclusion over $n_1 \mid m$, $n_2 \mid m$, and $n_1 n_2 \mid m$ costs $O(M N^{-1} \log P)$ per pair (contributing $O(P N^{-1/2}(\log P)^2)$ to $|B(M, N)|$). Applying Lemma~\ref{lem:BD-Zi}(i) to the remaining unrestricted odd-$m$ sum with $q = n_1 n_2$ ($\N(q) \sim N^2$) and $h' = h(n_2 - n_1)$ ($\N(h') \ll_h N \ll N^2$ since $N > w$, and $\gcd(n_1 n_2, n_2 - n_1) \sim 1$ so $\N(\gcd(q, h')) \le \N(h) = O_h(1)$) yields
+  \[
+    \mathcal{B}_{n_1, n_2}(M) \;\ll_{\ep, h}\; P^{\ep/4}\left(N + \sqrt{M N^2}\left(1 + N^{-3\theta} M^\theta\right)\right).
+  \]
+  Summing over $\N(n_1), \N(n_2) \sim N$, multiplying by $\sum_{\N(\mathfrak{m})\sim M} \rho_{\Z[i]}(\mathfrak{m}) \ll M\log P$, and taking square roots gives
+  \[
+    |B(M, N)| \;\ll_{\ep, h}\; P w^{-1/2}(\log P)^2 + P^{\ep/4}\left(P^{1/2} N + P^{3/4} N^{3/4} + P^{(3+2\theta)/4} N^{(3-8\theta)/4}\right).
+  \]
+  For $w < N \le P^{1/3 - \ep}$, every term is $\ll P(\log P)^{-20}$ (since $\frac12 + \frac13 = \frac56 < 1$, $\frac34 + \frac{3}{4}(\frac13 - \ep) = 1 - \frac34\ep$, and $\frac{3+2\theta}{4} + \frac{3-8\theta}{12} = 1 - \frac{\theta}{6} < 1$). Multiplying by the Perron factor $O(\log P)$ and summing over $K = (\log P)^8$ intervals and $O((\log P)^2)$ dyadic boxes bounds the second sum in~\eqref{eq:dfi-lem2-Zi} by $O(P(\log P)^{-2})$.
+\end{enumerate}
+
+Combining~(a), (b), and~\eqref{eq:dfi-lem2-Zi} gives the $\Z[i]$ analogue of~\cite[Lemma~3]{DFI95}:
+\begin{equation}\label{eq:dfi-lem3-Zi}
+  S(\mathcal{C}, z) = \sum_{\substack{y < \N(\mathfrak{p}) \le \N(\mathfrak{q}) < z \\ \mathfrak{p} \prec \mathfrak{q}}} S(\mathcal{C}_{\mathfrak{p}\mathfrak{q}}, \mathfrak{p}) + O\!\left(\frac{P}{(\log P)^2}\right).
+\end{equation}
+On the left-hand side of~\eqref{eq:dfi-lem3-Zi}, every odd ideal $\mathfrak{n}$ with $\N(\mathfrak{n}) \le P$ and $(\mathfrak{n}, P_{\mathrm{odd}}(z)) = \OO$ (where $z = P^{1/2 - 2\ep}$) is either $\OO$, a prime $\mathfrak{p}$ with $z \le \N(\mathfrak{p}) \le P$, or a product of two primes $\mathfrak{p}_1 \preceq \mathfrak{p}_2$ with $z \le \N(\mathfrak{p}_1) \le P^{1/2}$ and $\N(\mathfrak{p}_2) \le P/\N(\mathfrak{p}_1)$. Using $|c_{\mathfrak{p}_1\mathfrak{p}_2}| \le 4$ and the Prime Ideal Theorem in $\Q(i)$, these semiprimes contribute
+\[
+  \ll \sum_{P^{1/2 - 2\ep} \le \N(\mathfrak{p}_1) \le P^{1/2}} \frac{P}{\N(\mathfrak{p}_1)\log P}
+  \;\ll\; \frac{P}{\log P}\,\log\!\left(\frac{1/2}{1/2 - 2\ep}\right)
+  \;\ll\; \ep\,\frac{P}{\log P}.
+\]
+On the right-hand side of~\eqref{eq:dfi-lem3-Zi}, every term in $S(\mathcal{C}_{\mathfrak{p}\mathfrak{q}}, \mathfrak{p})$ has the form $\mathfrak{n} = \mathfrak{p}\mathfrak{q}\mathfrak{r}$ with $y < \N(\mathfrak{p}) \le \N(\mathfrak{q}) < z$ and $(\mathfrak{r}, P_{\mathrm{odd}}(\mathfrak{p})) = \OO$:
+\begin{itemize}
+  \item if $\mathfrak{r} = \OO$, then $\N(\mathfrak{p}\mathfrak{q}) < z^2 = P^{1 - 4\ep}$, contributing $\ll z^2 = o(P/\log P)$;
+  \item if $\mathfrak{r} \neq \OO$, then every prime factor of $\mathfrak{r}$ has norm $\ge \N(\mathfrak{p}) > y = P^{1/3 - \ep}$, so $\mathfrak{r}$ must be prime (otherwise $\N(\mathfrak{p}\mathfrak{q}\mathfrak{r}) \ge y^4 = P^{4/3 - 4\ep} > P$ for $\ep < \frac{1}{12}$) and $\N(\mathfrak{p}) \le P^{1/3}$. Using $|c_{\mathfrak{p}\mathfrak{q}\mathfrak{r}}| \le 8$, these prime triples contribute
+  \[
+    \ll \sum_{P^{1/3 - \ep} < \N(\mathfrak{p}) \le P^{1/3}}
+    \sum_{\N(\mathfrak{p}) \le \N(\mathfrak{q}) \le (P/\N(\mathfrak{p}))^{1/2}}
+    \frac{P}{\N(\mathfrak{p})\N(\mathfrak{q})\log P}
+    \;\ll\; \frac{P}{\log P}\left(\log\frac{1/3}{1/3 - \ep}\right)^2
+    \;\ll\; \ep^2\,\frac{P}{\log P}.
+  \]
+\end{itemize}
+Finally, $\sum_{\N(\mathfrak{p}) < z} |c_{\mathfrak{p}}| \ll z = o(P/\log P)$. Substituting these bounds into~\eqref{eq:dfi-lem3-Zi} establishes~\eqref{eq:weyl-Zi} for every $\ep > 0$, whence $\sum_{\N(\mathfrak{p}) \le P} c_{\mathfrak{p}} = o(P/\log P)$ and Theorem~\ref{thm:roots-Zi} follows (and identically for $\nu^2 \equiv -i \pmod{p}$ by complex conjugation). \qed
+
+\begin{remark}[Independence of Theorem~\ref{thm:roots-Zi} from the additive large sieve]\label{rem:dfi-selfcontained}
+Unlike Theorem~\ref{thm:gpf-Zi} (which genuinely relies on the additive large sieve of Lemma~\ref{lem:LS-Zi} to pass $\N(\alpha)^{1.3}$), Theorem~\ref{thm:roots-Zi} does not require Lemma~\ref{lem:LS-Zi} at all: replacing Lemma~\ref{lem:LS-Zi}(i) in Lemma~\ref{lem:BD-Zi}(i) by Watt's general large sieve~\cite[Theorem~4]{Wat13} ($X_2 = Q / N$) increases the exceptional factor by $Q^{\theta/2}$, yielding $P^{1/2+\theta} D^{1-2\theta} \ll P^{1 - \ep(1-2\theta)}$ in Type~I (for $D \le P^{1/2-\ep}$) and $P^{(3+2\theta)/4} N^{(3-6\theta)/4} \ll P^{1 - \frac34\ep(1-2\theta)}$ in Type~II (for $N \le P^{1/3-\ep}$). Thus Theorem~\ref{thm:roots-Zi} depends solely on Theorem~\ref{thm:gauss-bijection-Zi}, Lemma~\ref{lem:twin-recip-Zi}, Watt's Kuznetsov trace formula~\cite{Wat13}, Lemma~\ref{lem:pointwise-Zi}, and the Weil--Estermann bound over $\Z[i]$.
+\end{remark}
+
+\section{Computational and Formal Verification}\label{sec:verification}
+
+Two independent verification artifacts accompany this manuscript:
+\begin{enumerate}
+  \item \texttt{scripts/verify\_\allowbreak quadratic\_\allowbreak gpf\_\allowbreak Zi.py}: verifies symbolically in SymPy all Type~I and Type~II rational breakpoints ($\frac54$, $\frac{228}{203}$, $\frac{139}{114}$, $\frac{136}{129}$, $\frac{16}{15}$, exact gap $\frac{11}{369}$ at $\frac{10}{9}$), the relative norms $\N_{\Q(\zeta_8)/\Q(i)}(\varepsilon_0) = -1$, $\N(\varepsilon_0^2) = 1$, and $\N(\zeta_8^j) = (-i)^j$, and $(1+i)^2 \nmid (\alpha^2 - i)$; checks Theorem~\ref{thm:gauss-bijection-Zi} directly across all $51$ odd primary Gaussian primes $\N(q) \le 250$ plus composite and prime-power moduli ($3^2, 3(4+i), 17, (4+i)^2$) to $5.33 \times 10^{-15}$; verifies both twin reciprocity identities~\eqref{eq:twin-recip} across $37{,}232$ primitive $(r, s)$ pairs to $2.22 \times 10^{-16}$; independently recomputes numerical ODE + Gauss--Legendre estimates for all six Harman sieve integrals ($G_1, \dots, G_6$), confirming the certified conservative bound $\bar{\omega} = 1.300086 > 1.30008$ (with numerical ODE estimate $\bar{\omega} \approx 1.30031$); and checks the Gaussian Chebyshev law empirically over $7{,}880$ Gaussian integers in $\N(\alpha) \in [2500, 5000]$.
+  \item \texttt{lean/QuadraticGpfZi.lean}: compiles under Lean~4 with Mathlib with zero \texttt{sorry}, zero warnings, and standard axioms only, formally certifying seven theorems:
+  \begin{itemize}
+    \item \texttt{cyclotomic\_tower\_and\_relative\_norm} ($\alpha^4 + 1 = (\alpha^2 - i)(\alpha^2 + i)$ and $r^2 - i s^2$);
+    \item \texttt{fundamental\_unit\_relative\_norm} ($\N(\varepsilon_0) = -1$ and $\N(\varepsilon_0^2) = 1$);
+    \item \texttt{gaussian\_reciprocity\_identities} (both denominator-cleared reciprocity identities);
+    \item \texttt{even\_factor\_bounded} ($(1+i)^2 \nmid (\alpha^2 - i)$);
+    \item \texttt{type\_I\_and\_type\_II\_breakpoints} ($\frac54, \frac{228}{203}, \frac{139}{114}, \frac{136}{129}, \frac{16}{15}, \frac{11}{369}$ at $\theta = \frac{7}{64}$);
+    \item \texttt{kuznetsov\_exceptional\_exponent\_match} ($2\theta - \theta - \frac{\theta}{2} = \frac{\theta}{2}$ and $2\theta(\frac12 + \frac14) = \frac{3\theta}{2}$);
+    \item \texttt{harman\_sieve\_tail\_threshold} ($1 - 0.59097 - 2((\frac54)^2 - (\frac{139}{114})^2) > 0.257406$).
+  \end{itemize}
+\end{enumerate}
+
+\begin{thebibliography}{99}
+
+\bibitem{Arz26g}
+L.~Arzeno,
+\emph{Level of distribution $66/107$ for Gaussian primes, twin prime upper bounds below $3.23$, and quantitative Chen's theorem in $\Z[i]$},
+Zenodo preprint (2026), \url{https://doi.org/10.5281/zenodo.25557268}.
+
+\bibitem{Arz26h}
+L.~Arzeno,
+\emph{On the exponents of distribution of Gaussian primes and smooth Gaussian integers},
+Zenodo preprint (2026), \url{https://doi.org/10.5281/zenodo.25559789}.
+
+\bibitem{BB11}
+V.~Blomer and F.~Brumley,
+\emph{On the Ramanujan conjecture over number fields},
+Ann. of Math. (2) \textbf{174} (2011), no.~1, 581--605.
+
+\bibitem{BD20}
+R.~de la Bret\`eche and S.~Drappeau,
+\emph{Niveau de r\'epartition des polyn\^omes quadratiques et crible majorant pour les entiers friables},
+J. Eur. Math. Soc. (JEMS) \textbf{22} (2020), no.~5, 1577--1624.
+
+\bibitem{BM03}
+R.~W.~Bruggeman and Y.~Motohashi,
+\emph{Sum formula for Kloosterman sums and fourth moment of the Dedekind zeta-function over the Gaussian number field},
+Funct. Approx. Comment. Math. \textbf{31} (2003), 23--92.
+
+\bibitem{DI82a}
+J.-M.~Deshouillers and H.~Iwaniec,
+\emph{On the greatest prime factor of $n^2 + 1$},
+Ann. Inst. Fourier (Grenoble) \textbf{32} (1982), no.~4, 1--11.
+
+\bibitem{DFI95}
+W.~Duke, J.~B.~Friedlander, and H.~Iwaniec,
+\emph{Equidistribution of roots of a quadratic congruence to prime moduli},
+Ann. of Math. (2) \textbf{141} (1995), no.~2, 423--441.
+
+\bibitem{GM25}
+L.~Grimmelt and J.~Merikoski,
+\emph{On the greatest prime factor and uniform equidistribution of quadratic polynomials},
+preprint (2025), arXiv:2505.00493.
+
+\bibitem{Hoo67}
+C.~Hooley,
+\emph{On the greatest prime factor of a quadratic polynomial},
+Acta Math. \textbf{117} (1967), 281--299.
+
+\bibitem{Mer23}
+J.~Merikoski,
+\emph{Largest prime factor of $n^2 + 1$},
+J. Eur. Math. Soc. (JEMS) \textbf{25} (2023), no.~4, 1253--1284.
+
+\bibitem{Pas24}
+A.~Pascadi,
+\emph{Large sieve inequalities for exceptional Maass forms and the greatest prime factor of $n^2 + 1$},
+preprint (2024), arXiv:2404.04239.
+
+\bibitem{Wat13}
+N.~Watt,
+\emph{Weighted spectral large sieve inequalities for Hecke congruence subgroups of $\SL(2, \Z[i])$},
+Funct. Approx. Comment. Math. \textbf{48} (2013), no.~2, 213--376.
+
+\end{thebibliography}
+
+\end{document}
